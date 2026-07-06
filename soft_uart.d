@@ -1,0 +1,10 @@
+.\soft_uart.o: soft_uart.c
+.\soft_uart.o: C:\Keil_v5\ARM\Inc\Philips\lpc21xx.h
+.\soft_uart.o: types.h
+.\soft_uart.o: delay.h
+.\soft_uart.o: defines.h
+.\soft_uart.o: soft_uart.h
+.\soft_uart.o: types.h
+.\soft_uart.o: pin_connect_block.h
+.\soft_uart.o: types.h
+.\soft_uart.o: pin_fun_defines.h

@@ -1,0 +1,15 @@
+.\uart_monitor.o: uart_monitor.c
+.\uart_monitor.o: types.h
+.\uart_monitor.o: soft_uart.h
+.\uart_monitor.o: types.h
+.\uart_monitor.o: rtc.h
+.\uart_monitor.o: types.h
+.\uart_monitor.o: config.h
+.\uart_monitor.o: types.h
+.\uart_monitor.o: fault.h
+.\uart_monitor.o: types.h
+.\uart_monitor.o: zone_light_spi.h
+.\uart_monitor.o: types.h
+.\uart_monitor.o: alarm.h
+.\uart_monitor.o: types.h
+.\uart_monitor.o: uart_monitor.h

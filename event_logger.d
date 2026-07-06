@@ -1,0 +1,9 @@
+.\event_logger.o: event_logger.c
+.\event_logger.o: types.h
+.\event_logger.o: event_logger.h
+.\event_logger.o: types.h
+.\event_logger.o: rtc.h
+.\event_logger.o: types.h
+.\event_logger.o: lcd.h
+.\event_logger.o: types.h
+.\event_logger.o: timer.h

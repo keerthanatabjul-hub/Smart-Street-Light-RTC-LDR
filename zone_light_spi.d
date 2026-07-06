@@ -1,0 +1,15 @@
+.\zone_light_spi.o: zone_light_spi.c
+.\zone_light_spi.o: C:\Keil_v5\ARM\Inc\Philips\lpc21xx.h
+.\zone_light_spi.o: types.h
+.\zone_light_spi.o: zone_light_spi.h
+.\zone_light_spi.o: types.h
+.\zone_light_spi.o: spi_shift.h
+.\zone_light_spi.o: types.h
+.\zone_light_spi.o: adc.h
+.\zone_light_spi.o: types.h
+.\zone_light_spi.o: config.h
+.\zone_light_spi.o: types.h
+.\zone_light_spi.o: event_logger.h
+.\zone_light_spi.o: types.h
+.\zone_light_spi.o: brightness.h
+.\zone_light_spi.o: types.h

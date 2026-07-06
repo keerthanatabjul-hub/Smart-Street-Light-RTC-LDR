@@ -1,0 +1,9 @@
+.\scheduler.o: scheduler.c
+.\scheduler.o: C:\Keil_v5\ARM\Inc\Philips\lpc21xx.h
+.\scheduler.o: types.h
+.\scheduler.o: scheduler.h
+.\scheduler.o: types.h
+.\scheduler.o: alarm.h
+.\scheduler.o: types.h
+.\scheduler.o: zone_light_spi.h
+.\scheduler.o: types.h

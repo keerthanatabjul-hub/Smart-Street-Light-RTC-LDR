@@ -1,0 +1,10 @@
+.\fault.o: fault.c
+.\fault.o: types.h
+.\fault.o: fault.h
+.\fault.o: types.h
+.\fault.o: config.h
+.\fault.o: types.h
+.\fault.o: rtc.h
+.\fault.o: types.h
+.\fault.o: date_utils.h
+.\fault.o: types.h

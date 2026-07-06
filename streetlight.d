@@ -1,0 +1,15 @@
+.\streetlight.o: streetlight.c
+.\streetlight.o: types.h
+.\streetlight.o: adc.h
+.\streetlight.o: types.h
+.\streetlight.o: led.h
+.\streetlight.o: streetlight.h
+.\streetlight.o: types.h
+.\streetlight.o: pwm.h
+.\streetlight.o: types.h
+.\streetlight.o: config.h
+.\streetlight.o: types.h
+.\streetlight.o: motion.h
+.\streetlight.o: types.h
+.\streetlight.o: event_logger.h
+.\streetlight.o: types.h

@@ -1,0 +1,9 @@
+.\adc.o: adc.c
+.\adc.o: C:\Keil_v5\ARM\Inc\Philips\lpc21xx.h
+.\adc.o: adc_defines.h
+.\adc.o: pin_fun_defines.h
+.\adc.o: pin_connect_block.h
+.\adc.o: types.h
+.\adc.o: timer.h
+.\adc.o: delay.h
+.\adc.o: types.h

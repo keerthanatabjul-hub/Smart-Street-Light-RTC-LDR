@@ -1,0 +1,10 @@
+.\kpm.o: kpm.c
+.\kpm.o: types.h
+.\kpm.o: timer.h
+.\kpm.o: defines.h
+.\kpm.o: kpm_defines.h
+.\kpm.o: kpm.h
+.\kpm.o: types.h
+.\kpm.o: C:\Keil_v5\ARM\Inc\Philips\lpc21xx.h
+.\kpm.o: lcd.h
+.\kpm.o: types.h

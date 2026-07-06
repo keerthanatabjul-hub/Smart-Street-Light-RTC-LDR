@@ -1,0 +1,11 @@
+.\alarm.o: alarm.c
+.\alarm.o: C:\Keil_v5\ARM\Inc\Philips\lpc21xx.h
+.\alarm.o: types.h
+.\alarm.o: alarm.h
+.\alarm.o: types.h
+.\alarm.o: rtc.h
+.\alarm.o: types.h
+.\alarm.o: config.h
+.\alarm.o: types.h
+.\alarm.o: lcd.h
+.\alarm.o: types.h
