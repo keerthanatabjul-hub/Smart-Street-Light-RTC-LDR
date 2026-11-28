@@ -364,9 +364,21 @@ Click a filename to open its source in the EcoLight-Maestro repository. Module d
 | [spi_shift.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/spi_shift.c) | [spi_shift.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/spi_shift.h) | SPI shift-register interface |
 | [zone_light_spi.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/zone_light_spi.c) | [zone_light_spi.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/zone_light_spi.h) | SPI zone lighting interface |
 | [ui_mannager.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/ui_mannager.c) | [ui_mannager.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/ui_mannager.h) | User interface management |
+
 ### 📡 ESP32 MQTT Gateway Firmware
 
-[View ESP32 Arduino Source Code](smart_streetlight_mqtt/smart_streetlight_mqtt.ino)
+The ESP32 acts as an IoT gateway between the
+LPC2129 microcontroller and the HiveMQ MQTT broker.
+
+- UART-based telemetry reception
+- Wi-Fi connectivity
+- MQTT data publishing
+- Desktop and mobile remote monitoring
+
+**Source Code:**
+
+[ESP32 MQTT Gateway Firmware](smart_streetlight_mqtt/smart_streetlight_mqtt.ino)
+
 ### Supporting headers
 
 | File | Purpose |
