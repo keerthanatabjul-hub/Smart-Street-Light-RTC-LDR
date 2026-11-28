@@ -553,7 +553,7 @@ Expand a category to view screenshots. Click a name or thumbnail to open the ful
 </details>
 
 <details>
-<summary><b>📁 System Status Monitoring 
+<summary><b>📁 System Status Monitoring</b></summary>
 <br>
 <table>
 <tr>
