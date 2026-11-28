@@ -590,7 +590,9 @@ Expand a category to view screenshots. Click a name or thumbnail to open the ful
 
 </details>
 <summary><b>📁 Proteus Simulation</b></summary>
+
 <br>
+
 <table>
 <tr><th>Screenshot</th><th>Preview</th></tr>
 <tr><td><a href="media/simulation/circuit.jpg">Complete circuit</a></td><td><a href="media/simulation/circuit.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/47634ea4-a6bb-4c2b-9b19-89fc44b859f2" />
