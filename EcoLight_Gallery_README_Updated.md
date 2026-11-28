@@ -496,13 +496,17 @@ Expand a category to view screenshots. Click a name or thumbnail to open the ful
 <br>
 <table>
 <tr><th>Screenshot</th><th>Preview</th></tr>
-<tr><td><a href="media/thresholds/threshold-old.jpg">Existing threshold values</a></td><td><a href="media/thresholds/threshold-old.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5bf2ecd9-7950-484c-bf5d-c8846c1b0dcd" />
+<tr><td><a href="media/thresholds/threshold-old.jpg">Existing threshold values</a></td><td><a href="media/thresholds/threshold-old.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/d0811755-f98a-4776-9d2b-188ef1177750" />
+
 </a></td></tr>
-<tr><td><a href="media/thresholds/threshold-t100.jpg">T100 editing</a></td><td><a href="media/thresholds/threshold-t100.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/3f3fbc8d-e04b-4868-b57d-29c7a807f1e5" />
+<tr><td><a href="media/thresholds/threshold-t100.jpg">T100 editing</a></td><td><a href="media/thresholds/threshold-t100.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a4db90a7-af34-4d83-b7a5-fc48aff8670e" />
+
 </a></td></tr>
-<tr><td><a href="media/thresholds/threshold-t60.jpg">T60 editing</a></td><td><a href="media/thresholds/threshold-t60.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/9fa1b7ec-eb67-4c0e-8fba-d0384e9e0215" />
+<tr><td><a href="media/thresholds/threshold-t60.jpg">T60 editing</a></td><td><a href="media/thresholds/threshold-t60.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f396fafe-7af1-4f3f-801b-a928b61763be" />
+
 </a></td></tr>
-<tr><td><a href="media/thresholds/threshold-t30.jpg">T30 editing</a></td><td><a href="media/thresholds/threshold-t30.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/ca651c73-5ba7-4be4-bccb-3c62934de10d" />
+<tr><td><a href="media/thresholds/threshold-t30.jpg">T30 editing</a></td><td><a href="media/thresholds/threshold-t30.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a16340ba-d9da-4ada-b58f-880a2fd34091" />
+
 </a></td></tr>
 <tr><td><a href="media/thresholds/calibration-updated.jpg">Calibration confirmation</a></td><td><a href="media/thresholds/calibration-updated.jpg"><img src="media/thresholds/calibration-updated.jpg" alt="Calibration confirmation" width="150"></a></td></tr>
 </table>
