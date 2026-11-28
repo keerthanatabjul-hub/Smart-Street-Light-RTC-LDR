@@ -290,6 +290,8 @@ Smart-Street-Light-RTC-LDR/
 ├── proteus_simulation/
 │   ├── mini_project.pdsprj
 │   └── Street_Light.hex
+├── mqtt_dashboard/
+│   └── ecolight.html
 ├── Smart_Street_Light.lnp
 ├── Smart_Street_Light.sct
 ├── Smart_Street_Light.uvproj
