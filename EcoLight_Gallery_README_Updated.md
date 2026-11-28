@@ -585,6 +585,16 @@ Expand a category to view screenshots. Click a name or thumbnail to open the ful
 </a></td>
 </tr>
 
+<tr>
+<td>Menu Timeout and Automatic Exit</td>
+<td>
+<a href="IMAGE_URL">
+<img width="989" height="439" alt="timeout" src="https://github.com/user-attachments/assets/4a78c0b0-0d9b-4b52-b7cf-c2631fb8f031" />
+
+</a>
+</td>
+</tr>
+
 </table>
 </details>
 
