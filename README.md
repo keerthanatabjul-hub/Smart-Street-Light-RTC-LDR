@@ -261,7 +261,7 @@ MOTION: Z1=0 Z2=0 Z3=0 Z4=0
 FAULT: NO FAULT
 ALARM: IDLE
 ```
-The values above are example telemetry, not fixed operating settings. Mobile and laptop clients subscribe to the same topic using distinct client IDs. The custom HTML dashboard is a separate prototype pending live validation.
+The values above are example telemetry, not fixed operating settings. Mobile and laptop clients subscribe to the same topic using distinct client IDs. The custom HTML dashboard provides live IoT monitoring through MQTT over secure WebSockets and supports desktop and mobile browsers.
 
 ## 🛠️ Tools and Technologies
 | Tool / technology | Purpose |
@@ -415,16 +415,20 @@ LPC2129 microcontroller and the HiveMQ MQTT broker.
 | `*.crf` | Compiler cross-reference output |
 | `*.d` (including `faulty.d` and `startup.d`) | Generated dependency files |
 
-Generated files are shown in the supplied older repository screenshots; they may have been removed from the current branch. The ESP32 sketch is listed above. The updated Proteus circuit and HTML dashboard can be uploaded separately if they are not yet in the repository.
+The repository includes the ESP32 MQTT gateway firmware, Proteus simulation project, compiled HEX file and web-based MQTT dashboard.
 
 ## ▶️ How to Run
-1. Open `Smart_Street_Light.uvproj` in Keil and build the updated LPC2129 firmware.
-2. Load the generated HEX into the LPC2129 in Proteus.
-3. Configure COMPIM for the ESP32 serial COM port and matching 9600 baud, 8N1 settings.
-4. Upload the ESP32 MQTT gateway sketch using Arduino IDE with your own Wi-Fi credentials.
-5. Close Arduino Serial Monitor before opening the same COM port in Proteus.
-6. Run the simulation and connect MQTT clients to HiveMQ with unique client IDs.
-7. Subscribe to `esp32/a7a9f4/streetlight` and observe live telemetry.
+
+1. Download or clone this repository.
+2. Open `proteus_simulation/mini_project.pdsprj` in Proteus.
+3. Select `Street_Light.hex` as the microcontroller Program File.
+4. Connect the ESP32 to the laptop through USB.
+5. Configure COMPIM with the ESP32 COM port and 9600 baud, 8N1 settings.
+6. Upload the ESP32 MQTT gateway sketch with your own Wi-Fi credentials if not already programmed.
+7. Close Arduino Serial Monitor.
+8. Start the Proteus simulation.
+9. Open the [Live IoT Dashboard](https://keerthanatabjul-hub.github.io/Smart-Street-Light-RTC-LDR/mqtt_dashboard/ecolight.html).
+10. Observe real-time ADC, brightness, motion, RTC and fault status.
 
 ## 🔄 Circular Buffer Based Event Logging 
 
