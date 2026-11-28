@@ -588,7 +588,7 @@ Expand a category to view screenshots. Click a name or thumbnail to open the ful
 </table>
 </details>
 
-</details>
+<details>
 <summary><b>📁 Proteus Simulation</b></summary>
 
 <br>
