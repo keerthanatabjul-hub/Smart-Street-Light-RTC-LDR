@@ -108,7 +108,7 @@ flowchart TD
 | Exit (8) | Leave the applicable menu |
 
 
-### 📊 System Status Monitoring (Operation 4 – STS)
+### 📊 System Status Monitoring 
 
 The STS operation provides real-time system status
 through the keypad-based LCD interface.
@@ -553,7 +553,7 @@ Expand a category to view screenshots. Click a name or thumbnail to open the ful
 </details>
 
 <details>
-<summary><b>📁 System Status Monitoring (Operation 4 – STS)</b></summary>
+<summary><b>📁 System Status Monitoring 
 <br>
 <table>
 <tr>
@@ -616,7 +616,7 @@ Expand a category to view screenshots. Click a name or thumbnail to open the ful
 </table>
 </details>
 <details>
-<summary><b>📁 Circular Buffer / Event Logging (Operation 6)</b></summary>
+<summary><b>📁 Circular Buffer / Event Logging </b></summary>
 <br>
 
 <table>
