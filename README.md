@@ -287,6 +287,9 @@ Smart-Street-Light-RTC-LDR/
 ├── .gitignore
 ├── smart_streetlight_mqtt/
 │   └── smart_streetlight_mqtt.ino
+├── proteus_simulation/
+│   ├── mini_project.pdsprj
+│   └── Street_Light.hex
 ├── Smart_Street_Light.lnp
 ├── Smart_Street_Light.sct
 ├── Smart_Street_Light.uvproj
