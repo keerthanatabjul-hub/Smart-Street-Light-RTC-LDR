@@ -108,7 +108,7 @@ flowchart TD
 | Exit (8) | Leave the applicable menu |
 
 
-### System Status Monitoring (Operation 4 – STS)
+### 📊 System Status Monitoring (Operation 4 – STS)
 
 The STS operation provides real-time system status
 through the keypad-based LCD interface.
