@@ -486,6 +486,25 @@ Expand a category to view screenshots. Click a linked name or image to open the 
 </table>
 </details>
 
+
+### 🌐 Live IoT Dashboard
+
+[🚀 Launch EcoLight Maestro Live Dashboard](https://keerthanatabjul-hub.github.io/Smart-Street-Light-RTC-LDR/mqtt_dashboard/ecolight.html)
+
+The dashboard provides real-time monitoring of:
+
+- LDR ADC values and ADC history
+- Zone-wise street light brightness
+- Motion detection
+- AUTO/MANUAL operating mode
+- RTC-based scheduling
+- Fault detection and alarm status
+
+**Dashboard Source:** [ecolight.html](mqtt_dashboard/ecolight.html)
+
+> Note: Live telemetry is available when the Proteus simulation and ESP32 MQTT gateway are running.
+
+
 <details>
 <summary><b>📁 Desktop MQTT Dashboard</b></summary>
 <br>
