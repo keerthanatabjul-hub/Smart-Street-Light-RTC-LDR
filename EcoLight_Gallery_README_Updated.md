@@ -1,4 +1,4 @@
-<div align="center">
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/3e60619e-4725-45d0-86cc-0fd61cf36d0b" /><div align="center">
 
 # 💡 EcoLight Maestro
 ### RTC-Based Adaptive Smart Street Lighting System with IoT Monitoring
@@ -369,6 +369,46 @@ Generated files are shown in the supplied older repository screenshots; they may
 6. Run the simulation and connect MQTT clients to HiveMQ with unique client IDs.
 7. Subscribe to `esp32/a7a9f4/streetlight` and observe live telemetry.
 
+## 🔄 Circular Buffer Based Event Logging – Operation 6
+
+The EcoLight Maestro firmware includes a circular buffer
+mechanism for event logging, accessible through Operation 6
+of the local configuration menu.
+
+### Circular Buffer Concept
+
+A circular buffer is a fixed-size data structure in which
+the index wraps back to the beginning after reaching the
+last available position.
+
+It enables efficient memory utilization in embedded systems
+without requiring continuous dynamic memory allocation.
+
+### Advantages
+
+- Fixed memory utilization.
+- Efficient event storage and retrieval.
+- Suitable for resource-constrained microcontrollers.
+- Useful for system monitoring and firmware debugging.
+
+### Circular Buffer Architecture
+
+```mermaid
+flowchart LR
+    A[System Events] --> B[Event Logger]
+    B --> C[Circular Buffer]
+    C --> D[Operation 6]
+    D --> E[Event Access]
+```
+
+### Related Firmware Files
+
+| File | Purpose |
+|---|---|
+| [event_logger.c](event_logger.c) | Event logging implementation |
+| [event_logger.h](event_logger.h) | Event logging declarations |
+| [ui_mannager.c](ui_mannager.c) | User menu interface |
+
 ## 📸 Project Demonstration
 
 Expand a category to view screenshots. Click a name or thumbnail to open the full-size image.
@@ -462,7 +502,31 @@ Expand a category to view screenshots. Click a name or thumbnail to open the ful
 </a></td></tr>
 </table>
 </details>
+<details>
+<summary><b>📁 Circular Buffer / Event Logging (Operation 6)</b></summary>
+<br>
 
+<table>
+<tr>
+<th>Screenshot</th>
+<th>Preview</th>
+</tr>
+
+<tr>
+<td><a href="IMAGE_LINK_1">Operation 6 – LG Menu</a></td>
+<td><a href="IMAGE_LINK_1"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/88b5428d-3afb-4788-b4c3-a309514e07a1" />
+</a></td>
+</tr>
+
+<tr>
+<td><a href="IMAGE_LINK_2">Circular Buffer Event Records</a></td>
+<td><a href="IMAGE_LINK_2"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c1e92a8b-3e0c-4d62-b57f-461c99fe7afe" /> <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/bac57612-b22f-4d79-90b0-0bc564accd08" />
+
+</a></td>
+</tr>
+
+</table>
+</details>
 ## 🚀 Future Enhancements
 - Authenticated MQTT with TLS encryption and private broker.
 - Robust Wi-Fi reconnection and offline telemetry buffering.
