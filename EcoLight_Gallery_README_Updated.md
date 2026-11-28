@@ -1,4 +1,3 @@
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/3e60619e-4725-45d0-86cc-0fd61cf36d0b" /><div align="center">
 
 # 💡 EcoLight Maestro
 ### RTC-Based Adaptive Smart Street Lighting System with IoT Monitoring
