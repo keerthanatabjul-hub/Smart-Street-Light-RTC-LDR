@@ -404,7 +404,7 @@ Generated files are shown in the supplied older repository screenshots; they may
 6. Run the simulation and connect MQTT clients to HiveMQ with unique client IDs.
 7. Subscribe to `esp32/a7a9f4/streetlight` and observe live telemetry.
 
-## 🔄 Circular Buffer Based Event Logging – Operation 6
+## 🔄 Circular Buffer Based Event Logging 
 
 The EcoLight Maestro firmware includes a circular buffer
 mechanism for event logging, accessible through Operation 6
