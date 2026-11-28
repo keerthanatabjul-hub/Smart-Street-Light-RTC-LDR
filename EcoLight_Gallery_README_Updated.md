@@ -583,9 +583,11 @@ Expand a category to view screenshots. Click a name or thumbnail to open the ful
 <tr><th>Screenshot</th><th>Preview</th></tr>
 <tr><td><a href="media/simulation/circuit.jpg">Complete circuit</a></td><td><a href="media/simulation/circuit.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/47634ea4-a6bb-4c2b-9b19-89fc44b859f2" />
 </a></td></tr>
-<tr><td><a href="media/simulation/uart-status.jpg">UART status and ADC reading</a></td><td><a href="media/simulation/uart-status.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6cb08f44-8b8d-453d-8f0e-9e787cc160ef" />
+<tr><td><a href="media/simulation/uart-status.jpg">UART status and ADC reading</a></td><td><a href="media/simulation/uart-status.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/089ae81e-7430-4af6-8b6e-bc91f3b2c587" />
+
 </a></td></tr>
-<tr><td><a href="media/simulation/i2c-debug.jpg">I2C debugger and status telemetry</a></td><td><a href="media/simulation/i2c-debug.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a58f16ce-4052-4cd4-b825-39baaeae6088" />
+<tr><td><a href="media/simulation/i2c-debug.jpg">I2C debugger and status telemetry</a></td><td><a href="media/simulation/i2c-debug.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a945f4b8-c595-40b0-a117-d7ab6e637434" />
+
 </a></td></tr>
 </table>
 </details>
