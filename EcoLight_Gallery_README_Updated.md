@@ -508,7 +508,8 @@ Expand a category to view screenshots. Click a name or thumbnail to open the ful
 <tr><td><a href="media/thresholds/threshold-t30.jpg">T30 editing</a></td><td><a href="media/thresholds/threshold-t30.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a16340ba-d9da-4ada-b58f-880a2fd34091" />
 
 </a></td></tr>
-<tr><td><a href="media/thresholds/calibration-updated.jpg">Calibration confirmation</a></td><td><a href="media/thresholds/calibration-updated.jpg"><img src="media/thresholds/calibration-updated.jpg" alt="Calibration confirmation" width="150"></a></td></tr>
+<tr><td><a href="media/thresholds/calibration-updated.jpg">Calibration confirmation</a></td><td><a href="media/thresholds/calibration-updated.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f74a2950-b195-405b-845e-75bcb9027d79" />
+</a></td></tr>
 </table>
 </details>
 
