@@ -131,6 +131,16 @@ The following parameters can be monitored:
 This feature provides local system diagnostics
 without requiring an external MQTT dashboard.
 
+### ⏳ Automatic Menu Timeout and System Resumption
+
+- Automatically exits the configuration interface
+  when the permitted time limit expires.
+- Displays "TIME LIMIT OVER" and "RESUMING..."
+  on the LCD.
+- Returns the system to normal street lighting operation.
+- Prevents the system from remaining indefinitely
+  in the configuration interface.
+  
 ## 🎚️ User-Configurable LDR Threshold Calibration
 The LPC2129 reads the LDR using its 10-bit ADC (0–1023). Three independently editable thresholds determine four base brightness levels during the active lighting schedule in AUTO mode.
 
