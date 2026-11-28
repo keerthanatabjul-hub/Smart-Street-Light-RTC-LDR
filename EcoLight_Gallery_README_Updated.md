@@ -107,6 +107,30 @@ flowchart TD
 | STS display | Inspect brightness, motion, faults and schedule |
 | Exit (8) | Leave the applicable menu |
 
+
+### System Status Monitoring (Operation 4 – STS)
+
+The STS operation provides real-time system status
+through the keypad-based LCD interface.
+
+The following parameters can be monitored:
+
+- **Zone Brightness Monitoring:** Displays the
+  individual brightness levels of all four zones
+  (Z1, Z2, Z3 and Z4).
+
+- **Lighting Schedule Monitoring:** Displays the
+  configured ON and OFF times.
+
+- **Fault Status Monitoring:** Displays the current
+  system fault condition.
+
+- **Motion Status Monitoring:** Displays whether
+  motion is detected or not.
+
+This feature provides local system diagnostics
+without requiring an external MQTT dashboard.
+
 ## 🎚️ User-Configurable LDR Threshold Calibration
 The LPC2129 reads the LDR using its 10-bit ADC (0–1023). Three independently editable thresholds determine four base brightness levels during the active lighting schedule in AUTO mode.
 
@@ -488,7 +512,6 @@ Expand a category to view screenshots. Click a name or thumbnail to open the ful
 </table>
 </details>
 
-<details>
 <details>
 <summary><b>📁 System Status Monitoring (Operation 4 – STS)</b></summary>
 <br>
