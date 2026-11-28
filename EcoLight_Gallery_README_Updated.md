@@ -518,7 +518,8 @@ Expand a category to view screenshots. Click a name or thumbnail to open the ful
 <br>
 <table>
 <tr><th>Screenshot</th><th>Preview</th></tr>
-<tr><td><a href="media/scheduling/on-time-saved.jpg">RTC Configuration Menu</a></td><td><a href="media/scheduling/on-time-saved.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/e66ee05d-259d-43ff-a1d5-906469b69beb" />
+<tr><td><a href="media/scheduling/on-time-saved.jpg">RTC Configuration Menu</a></td><td><a href="media/scheduling/on-time-saved.jpg"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/84b06161-d378-4e3f-95e4-43db6a4e8738" />
+
 </a></td></tr>
 
 <tr>
