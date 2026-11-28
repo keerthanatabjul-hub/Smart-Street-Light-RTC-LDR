@@ -489,6 +489,41 @@ Expand a category to view screenshots. Click a name or thumbnail to open the ful
 </details>
 
 <details>
+<details>
+<summary><b>📁 System Status Monitoring (Operation 4 – STS)</b></summary>
+<br>
+<table>
+<tr>
+<th>Screenshot</th>
+<th>Preview</th>
+</tr>
+
+<tr>
+<td>Zone Brightness Monitoring</td>
+<td><a href="URL1"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/1afde2b2-b917-47de-b241-cb3a01e365b4" />
+</a></td>
+</tr>
+
+<tr>
+<td>Lighting Schedule Monitoring</td>
+<td><a href="URL2"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5c0414e7-203c-44e0-be5b-37eb4d249cd2" />
+</a></td>
+</tr>
+
+<tr>
+<td>Fault Status Monitoring</td>
+<td><a href="URL3"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/8770d350-d47d-40e3-a205-d6334ba81c53" />
+</a></td>
+</tr>
+
+<tr>
+<td>Motion Status Monitoring</td>
+<td><a href="URL4"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/9476f195-f492-4026-a461-b63505580867" />
+</a></td>
+</tr>
+
+</table>
+</details>
 <summary><b>📁 Proteus Simulation</b></summary>
 <br>
 <table>
