@@ -437,6 +437,22 @@ flowchart LR
 Expand a category to view screenshots. Click a name or thumbnail to open the full-size image.
 
 <details>
+<summary><b>📁 Real-Time LCD Display</b></summary>
+<br>
+<table>
+<tr>
+<th>Screenshot</th>
+<th>Preview</th>
+</tr>
+<tr>
+<td><a href="URL1">Normal Operating Mode – RTC and Brightness Display</a></td>
+<td><a href="URL1"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6d65d8a5-a03b-4631-8d81-bf289c82f63f" />
+</a></td>
+</tr>
+</table>
+</details>
+
+<details>
 <summary><b>📁 Desktop MQTT Dashboard</b></summary>
 <br>
 <table>
