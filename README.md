@@ -386,14 +386,14 @@ LPC2129 microcontroller and the HiveMQ MQTT broker.
 
 | File | Purpose |
 |---|---|
-| [adc_defines.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/adc_defines.h) | ADC definitions |
-| [defines.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/defines.h) | Shared definitions |
-| [kpm_defines.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/kpm_defines.h) | Keypad definitions |
-| [lcd_defines.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/lcd_defines.h) | LCD definitions |
-| [i2c_defines.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/i2c_defines.h) | I2C definitions |
-| [pin_fun_defines.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/pin_fun_defines.h) | Pin function definitions |
-| [types.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/types.h) | Shared data types |
-| [britness.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/britness.h) | Brightness-related header (filename as shown) |
+| [adc_defines.h](adc_defines.h) | ADC definitions |
+| [defines.h](defines.h) | Shared definitions |
+| [kpm_defines.h](kpm_defines.h) | Keypad definitions |
+| [lcd_defines.h](lcd_defines.h) | LCD definitions |
+| [i2c_defines.h](i2c_defines.h) | I2C definitions |
+| [pin_fun_defines.h](pin_fun_defines.h) | Pin function definitions |
+| [types.h](types.h) | Shared data types |
+| [britness.h](britness.h) | Brightness-related header (filename as shown) |
 
 ### Keil project and generated files
 
@@ -605,7 +605,7 @@ Expand a category to view screenshots. Click a name or thumbnail to open the ful
 <tr>
 <td>Menu Timeout and Automatic Exit</td>
 <td>
-<a href="IMAGE_URL">
+<a href="https://github.com/user-attachments/assets/4a78c0b0-0d9b-4b52-b7cf-c2631fb8f031">
 <img width="989" height="439" alt="timeout" src="https://github.com/user-attachments/assets/4a78c0b0-0d9b-4b52-b7cf-c2631fb8f031" />
 
 </a>
@@ -657,6 +657,7 @@ Expand a category to view screenshots. Click a name or thumbnail to open the ful
 
 </table>
 </details>
+
 ## 🚀 Future Enhancements
 - Authenticated MQTT with TLS encryption and private broker.
 - Robust Wi-Fi reconnection and offline telemetry buffering.
@@ -674,7 +675,7 @@ ARM7 programming, modular Embedded C, GPIO, ADC, RTC, PWM, timers, interrupt han
 **Keerthana Tabjul**  
 ARM7 • Embedded C • ESP32 • Firmware Development • Embedded Systems • IoT
 
-[GitHub Repository](https://github.com/keerthanatabjul-hub/EcoLight-Maestro)
+[GitHub Repository](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR)
 
 Turning ideas into embedded solutions through code and hardware.
 
