@@ -38,7 +38,8 @@ EcoLight Maestro is an embedded street lighting prototype designed to reduce unn
 | Fault monitoring | Fault status and alarm indication |
 | Menu exit | Option 8 exits the applicable configuration menu |
 | IoT monitoring | UART-to-MQTT telemetry via ESP32 and HiveMQ |
-
+| Circular buffer event logging | Stores the 10 most recent system events with automatic overwrite of the oldest record |
+| Automatic menu timeout | Exits the configuration interface and resumes normal lighting operation |
 ## 🏗️ System Architecture
 ```mermaid
 flowchart TD
@@ -280,8 +281,10 @@ The repository uses a flat root layout. The following inventory combines the exi
 
 ```text
 EcoLight-Maestro/
-├── README.md (recommended documentation filename)
+├── README.md 
 ├── .gitignore
+├── smart_streetlight_mqtt/
+│   └── smart_streetlight_mqtt.ino
 ├── Smart_Street_Light.lnp
 ├── Smart_Street_Light.sct
 ├── Smart_Street_Light.uvproj
@@ -335,35 +338,35 @@ Click a filename to open its source in the EcoLight-Maestro repository. Module d
 
 | Source file | Header file | Purpose |
 |---|---|---|
-| [main.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/main.c) | — | Program entry point |
-| [app.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/app.c) | [app.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/app.h) | Application coordination |
-| [streetlight.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/streetlight.c) | [streetlight.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/streetlight.h) | Street lighting control |
-| [brightness.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/brightness.c) | [brightness.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/brightness.h) | Brightness decision logic |
-| [scheduler.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/scheduler.c) | [scheduler.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/scheduler.h) | Lighting schedule logic |
-| [motion.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/motion.c) | [motion.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/motion.h) | Motion input handling |
-| [fault.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/fault.c) | [fault.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/fault.h) | Fault handling |
-| [alarm.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/alarm.c) | [alarm.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/alarm.h) | Alarm handling |
-| [config.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/config.c) | [config.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/config.h) | User configuration |
-| [config_storage.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/config_storage.c) | [config_storage.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/config_storage.h) | Configuration storage |
-| [event_logger.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/event_logger.c) | [event_logger.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/event_logger.h) | Event logging |
-| [date_utils.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/date_utils.c) | [date_utils.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/date_utils.h) | Date utilities |
-| [adc.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/adc.c) | [adc.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/adc.h) | ADC interface |
-| [delay.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/delay.c) | [delay.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/delay.h) | Delay utilities |
-| [eint.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/eint.c) | [eint.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/eint.h) | External interrupt interface |
-| [i2c.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/i2c.c) | [i2c.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/i2c.h) | I2C communication |
-| [eeprom.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/eeprom.c) | [eeprom.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/eeprom.h) | EEPROM interface |
-| [kpm.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/kpm.c) | [kpm.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/kpm.h) | Matrix keypad interface |
-| [lcd.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/lcd.c) | [lcd.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/lcd.h) | LCD interface |
-| [led.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/led.c) | [led.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/led.h) | LED interface |
-| [pin_connect_block.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/pin_connect_block.c) | [pin_connect_block.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/pin_connect_block.h) | Pin function configuration |
-| [pwm.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/pwm.c) | [pwm.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/pwm.h) | PWM interface |
-| [rtc.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/rtc.c) | [rtc.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/rtc.h) | Real-time clock interface |
-| [timer.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/timer.c) | [timer.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/timer.h) | Timer interface |
-| [soft_uart.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/soft_uart.c) | [soft_uart.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/soft_uart.h) | Software UART interface |
-| [uart_monitor.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/uart_monitor.c) | [uart_monitor.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/uart_monitor.h) | UART status monitoring |
-| [spi_shift.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/spi_shift.c) | [spi_shift.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/spi_shift.h) | SPI shift-register interface |
-| [zone_light_spi.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/zone_light_spi.c) | [zone_light_spi.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/zone_light_spi.h) | SPI zone lighting interface |
-| [ui_mannager.c](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/ui_mannager.c) | [ui_mannager.h](https://github.com/keerthanatabjul-hub/EcoLight-Maestro/blob/main/ui_mannager.h) | User interface management |
+| [main.c](main.c) | — | Program entry point |
+| [app.c](app.c) | [app.h](app.h) | Application coordination |
+| [streetlight.c](streetlight.c) | [streetlight.h](streetlight.h) | Street lighting control |
+| [brightness.c](brightness.c) | [brightness.h](brightness.h) | Brightness decision logic |
+| [scheduler.c](scheduler.c) | [scheduler.h](scheduler.h) | Lighting schedule logic |
+| [motion.c](motion.c) | [motion.h](motion.h) | Motion input handling |
+| [fault.c](fault.c) | [fault.h](fault.h) | Fault handling |
+| [alarm.c](alarm.c) | [alarm.h](alarm.h) | Alarm handling |
+| [config.c](config.c) | [config.h](config.h) | User configuration |
+| [config_storage.c](config_storage.c) | [config_storage.h](config_storage.h) | Configuration storage |
+| [event_logger.c](event_logger.c) | [event_logger.h](event_logger.h) | Event logging |
+| [date_utils.c](date_utils.c) | [date_utils.h](date_utils.h) | Date utilities |
+| [adc.c](adc.c) | [adc.h](adc.h) | ADC interface |
+| [delay.c](delay.c) | [delay.h](delay.h) | Delay utilities |
+| [eint.c](eint.c) | [eint.h](eint.h) | External interrupt interface |
+| [i2c.c](i2c.c) | [i2c.h](i2c.h) | I2C communication |
+| [eeprom.c](eeprom.c) | [eeprom.h](eeprom.h) | EEPROM interface |
+| [kpm.c](kpm.c) | [kpm.h](kpm.h) | Matrix keypad interface |
+| [lcd.c](lcd.c) | [lcd.h](lcd.h) | LCD interface |
+| [led.c](led.c) | [led.h](led.h) | LED interface |
+| [pin_connect_block.c](pin_connect_block.c) | [pin_connect_block.h](pin_connect_block.h) | Pin function configuration |
+| [pwm.c](pwm.c) | [pwm.h](pwm.h) | PWM interface |
+| [rtc.c](rtc.c) | [rtc.h](rtc.h) | Real-time clock interface |
+| [timer.c](timer.c) | [timer.h](timer.h) | Timer interface |
+| [soft_uart.c](soft_uart.c) | [soft_uart.h](soft_uart.h) | Software UART interface |
+| [uart_monitor.c](uart_monitor.c) | [uart_monitor.h](uart_monitor.h) | UART status monitoring |
+| [spi_shift.c](spi_shift.c) | [spi_shift.h](spi_shift.h) | SPI shift-register interface |
+| [zone_light_spi.c](zone_light_spi.c) | [zone_light_spi.h](zone_light_spi.h) | SPI zone lighting interface |
+| [ui_mannager.c](ui_mannager.c) | [ui_mannager.h](ui_mannager.h) | User interface management |
 
 ### 📡 ESP32 MQTT Gateway Firmware
 
