@@ -1,204 +1,165 @@
-Visual Studio Code 1.148
-
-Show release notes after an update
-
-Follow us on LinkedIn, X, Bluesky, Instagram | View online
-
-Release date: November 25, 2026
-
-Release highlights
-Keep agent work moving, even when you step away. This week, chat responses start faster and active agents can keep their hosts awake. Give a task its own Dev Container, and reclaim disk space from old worktrees without switching windows.
-
-Keep agents going (Preview): Prevent idle sleep of the systemon supported hosts while agents work.
-
-Worktree cleanup: Reclaim disk space from inactive agent worktrees on remote hosts.
-
-Sandbox profiles (Experimental): Tailor sandbox rules to each remote agent host with reusable profiles.
-
-Create Dev Containers (Experimental): Give an agent an isolated Linux workspace without writing a container configuration.
-
-Agent chat performance: Spend less time waiting for Agent Host chat responses to begin.
-
-Already installed? Use Check for Updates in VS Code. For upcoming features, use the Insiders build.
-
-Happy Coding!
-
-In this update
-Release highlights
-Agents
-Remote agents
-MCP
-Integrated browser
-Editor Experience
-Terminal
-Extension Authoring
-Engineering
-Deprecated features and settings
-Thank you
-Agents
-Improved chat performance
-This week we've made several improvements to the performance of chat in the Agent Host. On average you can expect to see responses begin 30% faster than in our previous Stable version.
-
-We appreciate your feedback as we've transitioned our harness to the Agent Host, and the performance difference compared to the old harness was a recurring topic of discussion. With this release, we see chat start times within ~5% of those of the old harness, and we will continue to find ways to further improve in upcoming releases.
-
-Prevent idle sleep while an agent works (Preview)
-Setting:   sessions.keepAwakeWhileWorking
-
-Avoid stalled unattended work when the machine running your agent would otherwise idle-sleep. A supported Agent Host can keep its machine awake during active turns, including after you close the window, and release the hold shortly after work ends.
-
-Choose a mode:
-
-whenPluggedIn (default): Prevent idle sleep while the host is plugged in.
-always: Prevent idle sleep during agent work, including on battery.
-never: Allow idle sleep during agent work.
-Inbox navigation and organization (Experimental)
-Setting: sessions.list.inboxAutoAdvance
-
-Inbox mode groups Agents window sessions by what needs your attention. Enable sessions.list.inboxEnabled to use it.
-
-You can choose where to continue after replying to an Inbox session:
-
-auto (default): Open the next Inbox conversation, or focus the Inbox heading when none remain. With a screen reader attached, stay in the current conversation instead.
-on: Always advance through the Inbox, including with a screen reader.
-off: Stay in the current conversation.
-newSession: Open New Session with its input focused, even when other Inbox conversations remain.
-Remote agents
-Redesigned Remote Environments editor
-The Remote Environments editor in the Agents window is where you manage the machines that your agent sessions run on. Its redesigned table shows the status, last activity, and operating system of each environment, so you can see at a glance which ones are connected and in use.
-
-Connect and New Session stay on each row, and other actions, such as configuring the agent run behavior or updating an outdated server, are in More Actions. Use Filter in the search box to sort the table, or to group environments by type or status.
-
-Screenshot showing the Remote Environments editor with SSH hosts, a WSL distribution, Dev Containers, a Dev Tunnel, and a GitHub Environment, each with its status, last activity, and operating system.
-
-Troubleshoot remote connections
-When a connection fails, it can be hard to tell whether the cause is your configuration, the network, or the remote machine. Select Troubleshoot in the notification of a failed connection, or More Actions > Troubleshoot Connection... on any environment, to open a page that explains what went wrong and offers actions to fix it, such as retrying, opening your SSH configuration, or restarting a WSL distribution. The page can also collect a diagnostic report for you to review and share.
-
-Screenshot showing the Troubleshoot connection page for an SSH host where authentication failed, with the connection details, an explanation, a command to test the connection, and actions to retry and to copy a diagnostic report.
-
-Learn more about troubleshooting remote sessions.
-
-Worktree cleanup on remote hosts
-Reclaim disk space on connected remote Agent Hosts with worktree cleanup. The cleanup editor includes worktrees on hosts that support cleanup. Rows and confirmations identify the owning host, so identical paths on different machines remain distinct. Disconnected or unsupported hosts are unavailable for cleanup.
-
-Previously, you could only invoke the worktree cleanup from the Agents window. You can now also access it directly from the Chat view or the Command Palette. Run Chat: Open Worktree Cleanup from the Command Palette or select Open Worktree Cleanup in the Chat view's menu.
-
-Learn more about worktree cleanup and its safety constraints.
-
-Create Dev Containers for agent sessions (Experimental)
-Settings: chat.agentHost.devContainer.environments.enabled, chat.agentHost.devContainer.handoff.enabled
-
-Run agent sessions in an isolated Linux container without writing a Dev Container configuration first. These Dev Containers are Ubuntu containers with an Agent Host inside and keep their files in a Docker volume. You can create them on this computer or on a connected SSH host, WSL distribution, or Dev Tunnel that has Docker.
-
-In Remote Environments, select Create Dev Container in More Actions of a connected host. To create one on this computer, group the table by type (Filter > Group By > Type) and select Create Dev Container on the Dev Containers group. Then choose the Dev Container in the Environment picker to start a session in it.
-
-Screenshot showing the Remote Environments editor grouped by type, with Dev Containers on This Computer and on a WSL distribution, and the Create Dev Container action on the Dev Containers group.
-
-When you also enable chat.agentHost.devContainer.handoff.enabled, an agent can create a Dev Container from an existing session, for example when you ask it to try something in an isolated environment. It creates the container on the host that the session runs on and continues the task in a new session inside the container, which can report back when it's done.
-
-Screenshot showing a chat where the agent creates a Dev Container on This Computer and continues in a new session inside it to try the latest Python.
-
-Sandbox profiles for remote environments (Experimental)
-Setting: chat.agent.sandbox.profiles.enabled
-
-When you use remote agent hosts, you might want different sandbox rules for each host. For example, give a build server open network access but keep a shared machine locked down. Sandbox profiles let you save a set of agent sandbox settings under a name and assign one to each remote agent host.
-
-Manage profiles with the Sandbox: Manage Sandbox Profiles command, and assign them to remotes in the Remote Environments editor. This assignment is stored on the remote, so every device that connects to it uses that same profile. Organization sandbox policies still apply and the remote needs an up-to-date VS Code Server.
-
-
-MCP
-Support for fullscreen MCP Apps
-MCP Apps now offer a "fullscreen" button, which moves the app into the editor area in the Editor window or the Secondary Side Bar in the Agents window.
-
-Integrated browser
-Set a default user agent
-Setting:   workbench.browser.userAgent
-
-You can now set the user agent the integrated browser uses. For example, set it in your workspace settings to test how your site responds to a particular user agent without changing it for your other projects.
-
-Sign in to sites that use HTTP Basic authentication
-You can now sign in to sites that use HTTP Basic authentication in the integrated browser.
-
-Screenshot showing the integrated browser's HTTP Basic sign-in prompt with empty username and password fields.
-
-Learn more about the integrated browser in the Integrated Browser documentation.
-
-Editor Experience
-New-tab experience (Experimental)
-Setting:   workbench.editor.newTabButton
-
-We are rolling out an experimental new-tab button in the editor tab bar, or you can enable   workbench.editor.newTabButton directly.
-
-Selecting + opens a menu to create an untitled text file, a Markdown document, a chat editor, or an integrated browser tab. The button remembers your last choice, so selecting + again creates the same kind of tab.
-
-Screenshot of the new tab button menu in the editor tab bar, with New Markdown Document marked as recently used.
-
-Actions for new untitled files (Experimental)
-Setting:   workbench.editor.experimental.emptyEditorHintActions
-
-We are rolling out a redesigned empty editor experience for new untitled files, or you can enable   workbench.editor.experimental.emptyEditorHintActions directly.
-
-A centered list of actions appears below line 1—generate code, start a chat editor, select a language, or reopen the file in another editor such as the Markdown editor—instead of clickable links inline on line 1. Moving the actions off line 1 causes fewer accidental clicks when you click into a new file to start typing. Start typing to dismiss the list. The list replaces the classic hint only when   workbench.editor.empty.hint is set to text, which is the default.
-
-After	Before
-Screenshot of the new empty untitled editor showing the tab bar, line 1 clear at the top, and the centered action list below for generating code, starting a chat editor, selecting a language, or opening in the Markdown editor.	Screenshot of the previous empty untitled editor showing clickable hint links inline on line 1.
-Rust-based WebAssembly diff algorithm
-Setting:   diffEditor.diffAlgorithm
-
-We are rolling out an experimental Rust-based diff algorithm compiled to WebAssembly (@vscode/diff) via an experiment. You can also try it directly by setting   diffEditor.diffAlgorithm to advanced-wasm. In early rollout measurements, the WebAssembly backend computes diffs more than 2× faster at the median across all diffs, with noticeably fewer slow-tail timeouts. You may not notice the difference on a single small file, but it shows when reviewing multiple heavily modified files at once in the multi-file diff editor.
-
-Floating comment control (Experimental)
-Settings:   comments.thread.experimental.style , chat.experimental.agentsWindowEditorComments
-
-The current comment control appears inline with the code, which can push code apart and make it harder to read. A floating comment control addresses this by appearing alongside the code instead. They stay in the same order as the lines they refer to, and can be resized, expanded, and collapsed.
-
-
-Terminal
-Enter passwords for agent shell commands in chat
-Setting:   chat.agentHost.copilot.shellAuthentication.enabled
-
-Previously, in Copilot harness sessions, commands that needed a password, such as sudo, ssh, or git, failed because the agent runs commands without an interactive terminal by default.
-
-When sudo -A, ssh, or git asks for a password, passphrase, or confirmation, the prompt now appears as a question in chat. Your answer goes only to that program and isn't sent to the model.
-
-Screenshot showing a "sudo needs a password" question in chat with the command, a note that the answer isn't sent to the model, and a masked password field.
-
-Prompts that nobody can answer, such as in Autopilot, are canceled. To turn off this behavior, set   chat.agentHost.copilot.shellAuthentication.enabled to false.
-
-Extension Authoring
-Agent Host Protocol 1.1.0
-We've released version 1.1.0 of the Agent Host Protocol, which is the protocol that powers our agent system and can be integrated with or hosted by your own tools. This version includes many improvements, including:
-
-TCP port forwarding support and windowing mechanics for traffic control over networks
-The ability to move chats between sessions and per-chat harness selection
-Support for representing SEP-2640 Skills over MCP
-Support for partial reads and HTTPS interoperability
-We also wrote a blog post about the background and engineering that went into the protocol and agent architecture.
-
-Engineering
-VS Code CLI is 40% smaller
-The Rust-based VS Code CLI is about 40% smaller, with slight variations per platform. The CLI can be downloaded as a standalone executable and is also used to bootstrap Remote SSH connections, some WSL connections, and remote agent hosts from the Agents window. As a result, you should see faster connections and lower resource usage.
-
-Deprecated features and settings
-New deprecations in this release
-None
-
-Upcoming deprecations
-The Local harness is deprecated and will be removed in February 2027.
-Thank you
-Issue tracking
-Contributions to our issue tracking:
-
-@gjsjohnmurray (John Murray)
-@RedCMD (RedCMD)
-@IllusionMH (Andrii Dieiev)
-@albertosantini (Alberto Santini)
-Pull requests
-Contributions to vscode:
-
-@amv146 (Alex Vallone): Fix configuration events when toggling tab focus mode PR #345251
-@ayushkrsingh946 (Ayush Kr Singh): webview: skip load handlers when pending frame is unmounted (#344744) PR #344773
-@SimonSiefke (Simon Siefke): fix: memory leak in menu hidden defaults PR #348413
-We really appreciate people trying our new features as soon as they are ready, so check back here often and learn what's new.
-
-If you'd like to read release notes for previous VS Code versions, go to Updates on code.visualstudio.com.
-
+<!doctype html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>EcoLight</title>
+    <script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body { font: 16px system-ui; background: #eef4f1; color: #17352b; margin: 0; }
+        main { max-width: 850px; margin: auto; padding: 20px; }
+        header { background: #123d32; color: white; padding: 22px; border-radius: 18px; }
+        h1 { margin: 0; }
+        small { opacity: .8; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 12px 0; }
+        .tile { background: white; padding: 18px; border-radius: 14px; box-shadow: 0 2px 8px #0001; }
+        .value { font-size: 30px; font-weight: 700; }
+        progress { width: 100%; accent-color: #e4a500; }
+        canvas { width: 100%; height: 150px; }
+        pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow: auto; }
+        button { padding: 10px; border: 0; border-radius: 8px; background: #19734f; color: white; }
+        #status { font-weight: bold; }
+        h2 { font-size: 19px; }
+    </style>
+</head>
+<body>
+<main>
+    <!-- Connection status -->
+    <header>
+        <h1>EcoLight</h1>
+        <p>Smart Street Lighting System</p>
+        <span id="status">Connecting…</span> · <small id="updated">Waiting for data</small>
+    </header>
+    <!-- Operating mode and ambient light -->
+    <div class="grid">
+        <div class="tile">Mode<div class="value" id="mode">—</div></div>
+        <div class="tile">LDR ADC<div class="value" id="adc">—</div></div>
+    </div>
+    <!-- Four dynamically generated lighting zones -->
+    <h2>Street light zones</h2>
+    <div class="grid" id="zones"></div>
+    <div class="tile">
+        <h2>ADC history</h2>
+        <canvas id="chart" width="700" height="180"></canvas>
+    </div>
+    <!-- Schedule and system health -->
+    <div class="grid">
+        <div class="tile">ON time<div id="on" class="value">—</div></div>
+        <div class="tile">OFF time<div id="off" class="value">—</div></div>
+        <div class="tile">Fault<div id="fault">—</div></div>
+        <div class="tile">Alarm<div id="alarm">—</div></div>
+    </div>
+    <div class="tile">Device date/time: <span id="date">—</span> <span id="time">—</span>
+        <p>Thresholds: <span id="thresholds">—</span></p>
+        <p>Display brightness: <span id="display">—</span></p>
+    </div>
+    <!-- Incoming MQTT message log -->
+    <h2>Received messages</h2>
+    <div class="tile">
+        <button onclick="document.getElementById('log').textContent=''">Clear log</button>
+        <pre id="log"></pre>
+    </div>
+</main>
+<script>
+    const $ = id => document.getElementById(id);
+
+    // Create the four zone monitoring cards.
+    for (let i = 1; i <= 4; i++) {
+        $('zones').insertAdjacentHTML('beforeend', `<div class="tile">ZONE ${i}<div style="font-size:32px">💡</div><div class="value" id="b${i}">—</div><progress id="p${i}" max="100" value="0"></progress><div id="m${i}">Motion: unknown</div></div>`);
+    }
+
+    // Store and plot the latest 60 ADC samples.
+    const history = [];
+    function adc(v) {
+        $('adc').textContent = v;
+        let n = Number(v);
+        if (!Number.isFinite(n)) return;
+        history.push(n);
+        if (history.length > 60) history.shift();
+        let c = $('chart'), g = c.getContext('2d');
+        g.clearRect(0, 0, c.width, c.height);
+        let max = Math.max(1023, ...history);
+        g.strokeStyle = '#19734f';
+        g.lineWidth = 3;
+        g.beginPath();
+        history.forEach((v, i) => {
+            let x = 10 + i * 680 / Math.max(1, history.length - 1),
+                y = 165 - v / max * 150;
+            i ? g.lineTo(x, y) : g.moveTo(x, y);
+        });
+        g.stroke();
+        g.fillStyle = '#17352b';
+        g.fillText('0 – ' + max, 10, 12);
+    }
+
+    // Parse the KEY: VALUE telemetry format from the firmware.
+    function parse(line) {
+        let m = line.match(/^([^:]+):\s*(.*)$/);
+        if (!m) return;
+        let k = m[1].trim().toUpperCase(), v = m[2].trim();
+        let fields = {
+            'MODE': 'mode',
+            'ON TIME': 'on',
+            'OFF TIME': 'off',
+            'FAULT': 'fault',
+            'ALARM': 'alarm',
+            'DATE': 'date',
+            'TIME': 'time',
+            'THRESHOLDS': 'thresholds',
+            'DISPLAY B': 'display'
+        };
+        if (fields[k]) $(fields[k]).textContent = v;
+        if (k === 'ADC') adc(v);
+
+        // Extract brightness and motion values for zones Z1 to Z4.
+        if (k === 'ZONE BRIGHTNESS' || k === 'MOTION') {
+            for (let a of v.matchAll(/Z([1-4])\s*=\s*(\d+)%?/g)) {
+                let i = a[1], n = Number(a[2]);
+                if (k === 'MOTION') {
+                    $('m' + i).textContent = n ? 'Motion detected' : 'No motion';
+                } else {
+                    $('b' + i).textContent = n + '%';
+                    $('p' + i).value = n;
+                }
+            }
+        }
+    }
+
+    // MQTT connection over secure WebSockets.
+    // Public broker: demonstration use only, not private telemetry.
+    if (typeof mqtt === 'undefined') {
+        $('status').textContent = 'MQTT library unavailable';
+    } else {
+        const client = mqtt.connect('wss://broker.hivemq.com:8884/mqtt', {
+            clientId: 'eco_web_' + Math.random().toString(36).slice(2, 14),
+            clean: true,
+            reconnectPeriod: 3000
+        });
+
+        // Subscribe after connecting (including reconnections).
+        client.on('connect', () => {
+            $('status').textContent = 'Connected — subscribing';
+            client.subscribe('esp32/a7a9f4/#', { qos: 0 }, (err, granted) => {
+                $('status').textContent = err || !granted?.length || granted[0].qos === 128
+                    ? 'Subscription failed' : 'Connected · subscribed';
+            });
+        });
+
+        // Report connection lifecycle events.
+        client.on('offline', () => $('status').textContent = 'Offline — reconnecting');
+        client.on('close', () => $('status').textContent = 'Disconnected — reconnecting');
+        client.on('error', e => $('status').textContent = 'Connection error: ' + e.message);
+
+        // Log incoming messages and update the dashboard from the data topic.
+        client.on('message', (topic, payload) => {
+            let s = payload.toString();
+            $('updated').textContent = new Date().toLocaleTimeString();
+            $('log').textContent = (topic + ' | ' + s + '\n' + $('log').textContent).slice(0, 12000);
+            if (topic === 'esp32/a7a9f4/streetlight') {
+                s.split(/\r?\n/).forEach(parse);
+            }
+        });
+    }
+</script>
+</body>
+</html>
