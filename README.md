@@ -471,6 +471,20 @@ flowchart LR
 | [ui_mannager.c](ui_mannager.c) | User menu interface |
 
 ## 📸 Project Demonstration
+## 🎥 Complete Project Demonstration
+
+Watch the complete 18-minute EcoLight Maestro project demonstration:
+
+[▶️ Watch Full Project Demonstration on YouTube](https://youtu.be/20IpW8f-O2k?si=2OFNWbbGVFbVPNTW)
+
+### Demonstration Covers
+- Proteus circuit simulation
+- LPC2129 ARM7 controller
+- Automatic street-light brightness control
+- RTC-based scheduling
+- ESP32 MQTT integration
+- Real-time MQTT dashboard
+
 
 ## 🎥 Video
 
