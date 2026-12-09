@@ -472,6 +472,27 @@ flowchart LR
 
 ## 📸 Project Demonstration
 
+## 🎥 Video
+
+Watch the complete EcoLight Maestro project demonstration:
+
+[▶️ Watch EcoLight Maestro Demo] 
+
+https://github.com/user-attachments/assets/dc815a2c-ce4e-4d2b-80aa-f868e73bf7fb
+
+
+
+
+
+The demonstration covers:
+- RTC-based street light scheduling
+- Adaptive brightness control
+- Four-zone lighting operation
+- LDR threshold calibration
+- LCD and keypad configuration
+- ESP32 and HiveMQ MQTT integration
+- Live IoT dashboard monitoring
+## 📸 Screenshots  
 Expand a category to view screenshots. Click a linked name or image to open the full-size image.
 
 <details>
