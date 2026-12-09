@@ -1,5 +1,3 @@
-<div align="center">
-
 # 💡 EcoLight Maestro
 ### RTC-Based Adaptive Smart Street Lighting System with IoT Monitoring
 
@@ -14,16 +12,16 @@
 
 **4 lighting zones · 3 configurable thresholds · 4 brightness levels**
 
-[Features](#-implemented-features) • [Architecture](#-system-architecture) • [Calibration](#-user-configurable-ldr-threshold-calibration) • [Demo](#-project-demonstration)
-
-</div>
+[Features](#-implemented-features) • [Architecture](#-system-architecture) • [Working Principle](#️-working-principle) • [Configuration](#-local-configuration-and-status-interface) • [Calibration](#-user-configurable-ldr-threshold-calibration) • [MQTT](#-esp32-and-mqtt-integration) • [Project Structure](#-project-structure) • [How to Run](#️-how-to-run) • [Demonstrations](#-project-demonstrations) • [Screenshots](#-screenshots)
 
 ---
 
 ## 📖 Project Overview
-EcoLight Maestro is an embedded street lighting prototype designed to reduce unnecessary lighting by combining RTC-based scheduling, ambient light measurement, adaptive brightness and zone-wise motion detection. A password-protected LCD and keypad interface enables local configuration. An ESP32 gateway extends the LPC2129 Proteus simulation to live mobile and laptop monitoring through HiveMQ MQTT.
+
+EcoLight Maestro is an embedded street lighting prototype designed to reduce unnecessary lighting by combining RTC-based scheduling, ambient light measurement, adaptive brightness and zone-wise motion monitoring. A password-protected LCD and keypad interface enables local configuration. The LPC2129 firmware is demonstrated through Proteus simulation, while a physical ESP32 gateway receives UART telemetry and publishes it to HiveMQ MQTT for live monitoring through mobile and laptop dashboards.
 
 ## ✨ Implemented Features
+
 | Feature | Description |
 |---|---|
 | RTC scheduling | Configurable ON and OFF times, date and time management |
@@ -32,7 +30,7 @@ EcoLight Maestro is an embedded street lighting prototype designed to reduce unn
 | Adaptive brightness | 0%, 30%, 60% and 100% brightness levels |
 | Threshold editing | Configurable ADC thresholds T100, T60 and T30 |
 | Four-zone lighting | Individual brightness status for Z1–Z4 |
-| Motion detection | Zone-wise motion monitoring and adaptive lighting |
+| Motion detection | Zone-wise motion input monitoring for Z1–Z4 |
 | Password protection | Password-based access to configuration menus |
 | Change password | Local password modification through keypad |
 | Status display (STS) | View operating status, faults, motion and lighting schedule |
@@ -43,6 +41,7 @@ EcoLight Maestro is an embedded street lighting prototype designed to reduce unn
 | Automatic menu timeout | Exits the configuration interface and resumes normal lighting operation |
 
 ## 🏗️ System Architecture
+
 ```mermaid
 flowchart TD
     LDR[LDR sensor] --> MCU[LPC2129 ARM7]
@@ -69,6 +68,7 @@ flowchart TD
 ```
 
 ## ⚙️ Working Principle
+
 1. Read ambient light through the LDR and ADC.
 2. Read RTC date and time and evaluate the configured lighting schedule.
 3. Determine brightness according to operating mode, thresholds and motion inputs.
@@ -78,6 +78,7 @@ flowchart TD
 7. Transmit status lines through UART to the ESP32 gateway for MQTT publishing.
 
 ### Firmware flowchart
+
 ```mermaid
 flowchart TD
     A([Start]) --> B[Initialize peripherals]
@@ -99,6 +100,7 @@ flowchart TD
 ```
 
 ## 🔐 Local Configuration and Status Interface
+
 | Function | Purpose |
 |---|---|
 | Password entry | Restrict access to settings |
@@ -110,41 +112,28 @@ flowchart TD
 | STS display | Inspect brightness, motion, faults and schedule |
 | Exit (8) | Leave the applicable menu |
 
+### 📊 System Status Monitoring
 
-### 📊 System Status Monitoring 
-
-The STS operation provides real-time system status
-through the keypad-based LCD interface.
+The STS operation provides real-time system status through the keypad-based LCD interface.
 
 The following parameters can be monitored:
 
-- **Zone Brightness Monitoring:** Displays the
-  individual brightness levels of all four zones
-  (Z1, Z2, Z3 and Z4).
+- **Zone Brightness Monitoring:** Displays the individual brightness levels of all four zones (Z1, Z2, Z3 and Z4).
+- **Lighting Schedule Monitoring:** Displays the configured ON and OFF times.
+- **Fault Status Monitoring:** Displays the current system fault condition.
+- **Motion Status Monitoring:** Displays whether motion is detected or not.
 
-- **Lighting Schedule Monitoring:** Displays the
-  configured ON and OFF times.
-
-- **Fault Status Monitoring:** Displays the current
-  system fault condition.
-
-- **Motion Status Monitoring:** Displays whether
-  motion is detected or not.
-
-This feature provides local system diagnostics
-without requiring an external MQTT dashboard.
+This feature provides local system diagnostics without requiring an external MQTT dashboard.
 
 ### ⏳ Automatic Menu Timeout and System Resumption
 
-- Automatically exits the configuration interface
-  when the permitted time limit expires.
-- Displays "TIME LIMIT OVER" and "RESUMING..."
-  on the LCD.
+- Automatically exits the configuration interface when the permitted time limit expires.
+- Displays "TIME LIMIT OVER" and "RESUMING..." on the LCD.
 - Returns the system to normal street lighting operation.
-- Prevents the system from remaining indefinitely
-  in the configuration interface.
-  
+- Prevents the system from remaining indefinitely in the configuration interface.
+
 ## 🎚️ User-Configurable LDR Threshold Calibration
+
 The LPC2129 reads the LDR using its 10-bit ADC (0–1023). Three independently editable thresholds determine four base brightness levels during the active lighting schedule in AUTO mode.
 
 | Threshold | Demonstrated setting | Input range |
@@ -182,6 +171,7 @@ flowchart LR
 ```
 
 ### Calibration workflow
+
 1. Enter the password-protected configuration menu using the keypad.
 2. Select threshold calibration and view the existing values (`OLD T100:300`, `T60:600 T30:850`).
 3. Enter T100, T60 and T30 individually using the LCD prompts and matrix keypad.
@@ -191,6 +181,7 @@ flowchart LR
 This allows calibration without rebuilding the firmware. The Proteus I2C debugger shows EEPROM-bus transactions; persistence after a power cycle has not been independently verified.
 
 ### Demonstrated simulation results
+
 | Test | Observed result |
 |---|---|
 | ADC = 341 | Display brightness 60% |
@@ -204,6 +195,7 @@ This allows calibration without rebuilding the firmware. The Proteus I2C debugge
 The 682 ADC test is shown in the Proteus virtual terminal at simulated time 18:02:40 on 16/05/2026. These are prototype simulation observations, not measured field performance.
 
 ## 🧠 LPC2129 Peripherals and Interfaces
+
 | Peripheral / interface | Application |
 |---|---|
 | GPIO | LED, keypad, LCD and digital input interfacing |
@@ -216,6 +208,7 @@ The 682 ADC test is shown in the Proteus virtual terminal at simulated time 18:0
 | I2C / EEPROM | Configuration storage interface |
 
 ## 📡 ESP32 and MQTT Integration
+
 The ESP32 receives newline-delimited UART data at 9600 baud, trims whitespace, ignores empty messages and publishes each valid line to HiveMQ. The MQTT client checks connectivity and retries MQTT connections when disconnected.
 
 | Parameter | Configuration |
@@ -229,7 +222,10 @@ The ESP32 receives newline-delimited UART data at 9600 baud, trims whitespace, i
 | Client ID | MAC-derived identifier |
 | MQTT packet buffer | 1024 bytes |
 
+**Security note:** This project uses the public HiveMQ broker over TCP port 1883 for demonstration purposes. This connection is unencrypted and is not intended for production deployment. TLS encryption and authenticated MQTT are listed as future enhancements.
+
 ### MQTT publish–subscribe flow
+
 ```mermaid
 sequenceDiagram
     participant L as LPC2129
@@ -246,6 +242,7 @@ sequenceDiagram
 ```
 
 ### Example telemetry
+
 ```text
 ========== ECOLIGHT STATUS ==========
 TIME: 18:00:30
@@ -261,9 +258,11 @@ MOTION: Z1=0 Z2=0 Z3=0 Z4=0
 FAULT: NO FAULT
 ALARM: IDLE
 ```
+
 The values above are example telemetry, not fixed operating settings. Mobile and laptop clients subscribe to the same topic using distinct client IDs. The custom HTML dashboard provides live IoT monitoring through MQTT over secure WebSockets and supports desktop and mobile browsers.
 
 ## 🛠️ Tools and Technologies
+
 | Tool / technology | Purpose |
 |---|---|
 | Keil µVision | LPC2129 firmware development |
@@ -279,11 +278,12 @@ The values above are example telemetry, not fixed operating settings. Mobile and
 | Git / GitHub | Version control and project hosting |
 
 ## 📂 Project Structure
-The repository uses a flat root layout. The following inventory combines the existing README and supplied repository screenshots.
+
+The repository uses a flat root layout for LPC2129 firmware source files, alongside separate directories for the ESP32 MQTT gateway, Proteus simulation and web-based dashboard. The inventory below reflects the documented repository structure.
 
 ```text
 Smart-Street-Light-RTC-LDR/
-├── README.md 
+├── README.md
 ├── .gitignore
 ├── smart_streetlight_mqtt/
 │   └── smart_streetlight_mqtt.ino
@@ -377,8 +377,7 @@ Click a filename to open its source in this repository. Module descriptions are 
 
 ### 📡 ESP32 MQTT Gateway Firmware
 
-The ESP32 acts as an IoT gateway between the
-LPC2129 microcontroller and the HiveMQ MQTT broker.
+The ESP32 acts as an IoT gateway between the LPC2129 microcontroller and the HiveMQ MQTT broker.
 
 - UART-based telemetry reception
 - Wi-Fi connectivity
@@ -415,6 +414,8 @@ LPC2129 microcontroller and the HiveMQ MQTT broker.
 | `*.crf` | Compiler cross-reference output |
 | `*.d` (including `faulty.d` and `startup.d`) | Generated dependency files |
 
+Generated compiler and dependency files are included as build artifacts; they are not required to understand the main firmware architecture.
+
 The repository includes the ESP32 MQTT gateway firmware, Proteus simulation project, compiled HEX file and web-based MQTT dashboard.
 
 ## ▶️ How to Run
@@ -430,20 +431,17 @@ The repository includes the ESP32 MQTT gateway firmware, Proteus simulation proj
 9. Open the [Live IoT Dashboard](https://keerthanatabjul-hub.github.io/Smart-Street-Light-RTC-LDR/mqtt_dashboard/ecolight.html).
 10. Observe real-time ADC, brightness, motion, RTC and fault status.
 
-## 🔄 Circular Buffer Based Event Logging 
+**Implementation note:** The LPC2129 controller and street-light circuit are demonstrated in Proteus simulation. The ESP32 is a physical gateway connected through the PC COM port using COMPIM. The gateway forwards the simulation telemetry to HiveMQ for remote dashboard monitoring. This is a prototype demonstration, not a field-installed street-light system.
 
-The EcoLight Maestro firmware includes a circular buffer
-mechanism for event logging, accessible through Operation 6
-of the local configuration menu.
+## 🔄 Circular Buffer Based Event Logging
+
+The EcoLight Maestro firmware includes a circular buffer mechanism for event logging, accessible through Operation 6 of the local configuration menu.
 
 ### Circular Buffer Concept
 
-A circular buffer is a fixed-size data structure in which
-the index wraps back to the beginning after reaching the
-last available position.
+A circular buffer is a fixed-size data structure in which the index wraps back to the beginning after reaching the last available position.
 
-It enables efficient memory utilization in embedded systems
-without requiring continuous dynamic memory allocation.
+It enables efficient memory utilization in embedded systems without requiring continuous dynamic memory allocation.
 
 ### Advantages
 
@@ -470,48 +468,28 @@ flowchart LR
 | [event_logger.h](event_logger.h) | Event logging declarations |
 | [ui_mannager.c](ui_mannager.c) | User menu interface |
 
-## 📸 Project Demonstration
-## 🎥 Complete Project Demonstration
+## 🎥 Project Demonstrations
 
-Watch the complete 18-minute EcoLight Maestro project demonstration:
+### 1. Short Project Demonstration
 
-[▶️ Watch Full Project Demonstration on YouTube](https://youtu.be/20IpW8f-O2k?si=2OFNWbbGVFbVPNTW)
+Watch a quick overview of EcoLight Maestro, highlighting its main features and system operation.
 
-### Demonstration Covers
-- Proteus circuit simulation
-- LPC2129 ARM7 controller
-- Automatic street-light brightness control
-- RTC-based scheduling
-- ESP32 MQTT integration
-- Real-time MQTT dashboard
+[▶️ Watch Short Project Demonstration](https://github.com/user-attachments/assets/dc815a2c-ce4e-4d2b-80aa-f868e73bf7fb)
 
+### 2. Complete Project Demonstration
 
-## 🎥 Video
+Watch the complete 18-minute EcoLight Maestro walkthrough, covering the firmware, Proteus simulation, RTC scheduling, adaptive brightness, threshold calibration, ESP32 MQTT integration and live IoT dashboard.
 
-Watch the complete EcoLight Maestro project demonstration:
+[▶️ Watch Complete Project Demonstration on YouTube](https://youtu.be/20IpW8f-O2k)
 
-[▶️ Watch EcoLight Maestro Demo] 
+## 📸 Screenshots
 
-https://github.com/user-attachments/assets/dc815a2c-ce4e-4d2b-80aa-f868e73bf7fb
-
-
-
-
-
-The demonstration covers:
-- RTC-based street light scheduling
-- Adaptive brightness control
-- Four-zone lighting operation
-- LDR threshold calibration
-- LCD and keypad configuration
-- ESP32 and HiveMQ MQTT integration
-- Live IoT dashboard monitoring
-## 📸 Screenshots  
 Expand a category to view screenshots. Click a linked name or image to open the full-size image.
 
 <details>
 <summary><b>📁 Real-Time LCD Display</b></summary>
 <br>
+
 <table>
 <tr>
 <th>Screenshot</th>
@@ -519,12 +497,10 @@ Expand a category to view screenshots. Click a linked name or image to open the 
 </tr>
 <tr>
 <td><a href="https://github.com/user-attachments/assets/6d65d8a5-a03b-4631-8d81-bf289c82f63f">Normal Operating Mode – RTC and Brightness Display</a></td>
-<td><a href="https://github.com/user-attachments/assets/6d65d8a5-a03b-4631-8d81-bf289c82f63f"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6d65d8a5-a03b-4631-8d81-bf289c82f63f" />
-</a></td>
+<td><a href="https://github.com/user-attachments/assets/6d65d8a5-a03b-4631-8d81-bf289c82f63f"><img width="1920" height="1080" alt="Normal Operating Mode – RTC and Brightness Display" src="https://github.com/user-attachments/assets/6d65d8a5-a03b-4631-8d81-bf289c82f63f" /></a></td>
 </tr>
 </table>
 </details>
-
 
 ### 🌐 Live IoT Dashboard
 
@@ -543,163 +519,115 @@ The dashboard provides real-time monitoring of:
 
 > Note: Live telemetry is available when the Proteus simulation and ESP32 MQTT gateway are running.
 
-
 <details>
 <summary><b>📁 Desktop MQTT Dashboard</b></summary>
 <br>
+
 <table>
 <tr><th>Screenshot</th><th>Preview</th></tr>
-<tr><td>ADC History</td><td><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a10d960f-0eda-4956-b947-1c2d21d055e9" />
-</td></tr>
-
-<tr><td>Street Light Zones</td><td><img width="1920" height="1080" alt="Screenshot (783)" src="https://github.com/user-attachments/assets/b5dac66a-4d4a-4710-b2e7-738390e8ad52" /></td></tr>
-
-<tr><td>Live System Status</td><td><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/add6213d-d0d0-4940-b395-608a62545e57" /><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/b80ec047-4dcb-4a6e-8456-513834057a4e" />
-
-</td></tr>
+<tr><td>ADC History</td><td><img width="1920" height="1080" alt="ADC History" src="https://github.com/user-attachments/assets/a10d960f-0eda-4956-b947-1c2d21d055e9" /></td></tr>
+<tr><td>Street Light Zones</td><td><img width="1920" height="1080" alt="Street Light Zones" src="https://github.com/user-attachments/assets/b5dac66a-4d4a-4710-b2e7-738390e8ad52" /></td></tr>
+<tr><td>Live System Status</td><td><img width="1920" height="1080" alt="Live System Status" src="https://github.com/user-attachments/assets/add6213d-d0d0-4940-b395-608a62545e57" /><img width="1920" height="1080" alt="Additional Live System Status" src="https://github.com/user-attachments/assets/b80ec047-4dcb-4a6e-8456-513834057a4e" /></td></tr>
 </table>
 </details>
-
 
 <details>
 <summary><b>📁 Mobile MQTT Monitoring</b></summary>
 <br>
+
 <table>
 <tr>
 <th>Screenshot</th>
 <th>Preview</th>
 </tr>
 <tr>
-<td>
-<a href="https://github.com/user-attachments/assets/61332b94-6881-4190-a255-e95f2034e0c3">Mobile MQTT Live Data</a>
-</td>
-<td>
-<a href="https://github.com/user-attachments/assets/61332b94-6881-4190-a255-e95f2034e0c3">
-<img src="https://github.com/user-attachments/assets/61332b94-6881-4190-a255-e95f2034e0c3" width="150" alt="Mobile MQTT Live Data">
-</a>
-</td>
+<td><a href="https://github.com/user-attachments/assets/61332b94-6881-4190-a255-e95f2034e0c3">Mobile MQTT Live Data</a></td>
+<td><a href="https://github.com/user-attachments/assets/61332b94-6881-4190-a255-e95f2034e0c3"><img src="https://github.com/user-attachments/assets/61332b94-6881-4190-a255-e95f2034e0c3" width="150" alt="Mobile MQTT Live Data"></a></td>
 </tr>
 </table>
 </details>
 
-
 <details>
 <summary><b>📁 Threshold Configuration</b></summary>
 <br>
+
 <table>
 <tr><th>Screenshot</th><th>Preview</th></tr>
-<tr><td><a href="https://github.com/user-attachments/assets/d0811755-f98a-4776-9d2b-188ef1177750">Existing threshold values</a></td><td><a href="https://github.com/user-attachments/assets/d0811755-f98a-4776-9d2b-188ef1177750"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/d0811755-f98a-4776-9d2b-188ef1177750" />
-
-</a></td></tr>
-<tr><td><a href="https://github.com/user-attachments/assets/a4db90a7-af34-4d83-b7a5-fc48aff8670e">T100 editing</a></td><td><a href="https://github.com/user-attachments/assets/a4db90a7-af34-4d83-b7a5-fc48aff8670e"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a4db90a7-af34-4d83-b7a5-fc48aff8670e" />
-
-</a></td></tr>
-<tr><td><a href="https://github.com/user-attachments/assets/f396fafe-7af1-4f3f-801b-a928b61763be">T60 editing</a></td><td><a href="https://github.com/user-attachments/assets/f396fafe-7af1-4f3f-801b-a928b61763be"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f396fafe-7af1-4f3f-801b-a928b61763be" />
-
-</a></td></tr>
-<tr><td><a href="https://github.com/user-attachments/assets/a16340ba-d9da-4ada-b58f-880a2fd34091">T30 editing</a></td><td><a href="https://github.com/user-attachments/assets/a16340ba-d9da-4ada-b58f-880a2fd34091"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a16340ba-d9da-4ada-b58f-880a2fd34091" />
-
-</a></td></tr>
-<tr><td><a href="https://github.com/user-attachments/assets/f74a2950-b195-405b-845e-75bcb9027d79">Calibration confirmation</a></td><td><a href="https://github.com/user-attachments/assets/f74a2950-b195-405b-845e-75bcb9027d79"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f74a2950-b195-405b-845e-75bcb9027d79" />
-</a></td></tr>
+<tr><td><a href="https://github.com/user-attachments/assets/d0811755-f98a-4776-9d2b-188ef1177750">Existing threshold values</a></td><td><a href="https://github.com/user-attachments/assets/d0811755-f98a-4776-9d2b-188ef1177750"><img width="1920" height="1080" alt="Existing threshold values" src="https://github.com/user-attachments/assets/d0811755-f98a-4776-9d2b-188ef1177750" /></a></td></tr>
+<tr><td><a href="https://github.com/user-attachments/assets/a4db90a7-af34-4d83-b7a5-fc48aff8670e">T100 editing</a></td><td><a href="https://github.com/user-attachments/assets/a4db90a7-af34-4d83-b7a5-fc48aff8670e"><img width="1920" height="1080" alt="T100 editing" src="https://github.com/user-attachments/assets/a4db90a7-af34-4d83-b7a5-fc48aff8670e" /></a></td></tr>
+<tr><td><a href="https://github.com/user-attachments/assets/f396fafe-7af1-4f3f-801b-a928b61763be">T60 editing</a></td><td><a href="https://github.com/user-attachments/assets/f396fafe-7af1-4f3f-801b-a928b61763be"><img width="1920" height="1080" alt="T60 editing" src="https://github.com/user-attachments/assets/f396fafe-7af1-4f3f-801b-a928b61763be" /></a></td></tr>
+<tr><td><a href="https://github.com/user-attachments/assets/a16340ba-d9da-4ada-b58f-880a2fd34091">T30 editing</a></td><td><a href="https://github.com/user-attachments/assets/a16340ba-d9da-4ada-b58f-880a2fd34091"><img width="1920" height="1080" alt="T30 editing" src="https://github.com/user-attachments/assets/a16340ba-d9da-4ada-b58f-880a2fd34091" /></a></td></tr>
+<tr><td><a href="https://github.com/user-attachments/assets/f74a2950-b195-405b-845e-75bcb9027d79">Calibration confirmation</a></td><td><a href="https://github.com/user-attachments/assets/f74a2950-b195-405b-845e-75bcb9027d79"><img width="1920" height="1080" alt="Calibration confirmation" src="https://github.com/user-attachments/assets/f74a2950-b195-405b-845e-75bcb9027d79" /></a></td></tr>
 </table>
 </details>
 
 <details>
 <summary><b>📁 RTC and Scheduling</b></summary>
 <br>
+
 <table>
 <tr><th>Screenshot</th><th>Preview</th></tr>
-<tr><td><a href="https://github.com/user-attachments/assets/84b06161-d378-4e3f-95e4-43db6a4e8738">RTC Configuration Menu</a></td><td><a href="https://github.com/user-attachments/assets/84b06161-d378-4e3f-95e4-43db6a4e8738"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/84b06161-d378-4e3f-95e4-43db6a4e8738" />
-
-</a></td></tr>
-
-<tr>
-<td>RTC Update Confirmation</td>
-<td><img width="1920" height="1080" alt="Screenshot (813)" src="https://github.com/user-attachments/assets/4dea5c05-1275-438e-912f-3c4a3f9c277c" />
-
-</td>
-</tr>
+<tr><td><a href="https://github.com/user-attachments/assets/84b06161-d378-4e3f-95e4-43db6a4e8738">RTC Configuration Menu</a></td><td><a href="https://github.com/user-attachments/assets/84b06161-d378-4e3f-95e4-43db6a4e8738"><img width="1920" height="1080" alt="RTC Configuration Menu" src="https://github.com/user-attachments/assets/84b06161-d378-4e3f-95e4-43db6a4e8738" /></a></td></tr>
+<tr><td>RTC Update Confirmation</td><td><img width="1920" height="1080" alt="RTC Update Confirmation" src="https://github.com/user-attachments/assets/4dea5c05-1275-438e-912f-3c4a3f9c277c" /></td></tr>
 </table>
-
-
 </details>
 
 <details>
 <summary><b>📁 Security and Status</b></summary>
 <br>
+
 <table>
 <tr><th>Screenshot</th><th>Preview</th></tr>
-<tr><td><a href="https://github.com/user-attachments/assets/32448d1f-35ff-4fac-b4f9-898f8db3a4ce">Password entry</a></td><td><a href="https://github.com/user-attachments/assets/32448d1f-35ff-4fac-b4f9-898f8db3a4ce"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/32448d1f-35ff-4fac-b4f9-898f8db3a4ce" />
-</a></td></tr>
+<tr><td><a href="https://github.com/user-attachments/assets/32448d1f-35ff-4fac-b4f9-898f8db3a4ce">Password entry</a></td><td><a href="https://github.com/user-attachments/assets/32448d1f-35ff-4fac-b4f9-898f8db3a4ce"><img width="1920" height="1080" alt="Password entry" src="https://github.com/user-attachments/assets/32448d1f-35ff-4fac-b4f9-898f8db3a4ce" /></a></td></tr>
 </table>
 </details>
 
 <details>
 <summary><b>📁 System Status Monitoring</b></summary>
 <br>
+
 <table>
 <tr>
 <th>Screenshot</th>
 <th>Preview</th>
 </tr>
-
 <tr>
 <td>Zone Brightness Monitoring</td>
-<td><a href="https://github.com/user-attachments/assets/1afde2b2-b917-47de-b241-cb3a01e365b4"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/1afde2b2-b917-47de-b241-cb3a01e365b4" />
-</a></td>
+<td><a href="https://github.com/user-attachments/assets/1afde2b2-b917-47de-b241-cb3a01e365b4"><img width="1920" height="1080" alt="Zone Brightness Monitoring" src="https://github.com/user-attachments/assets/1afde2b2-b917-47de-b241-cb3a01e365b4" /></a></td>
 </tr>
-
 <tr>
 <td>Lighting Schedule Monitoring</td>
-<td><a href="https://github.com/user-attachments/assets/5c0414e7-203c-44e0-be5b-37eb4d249cd2"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5c0414e7-203c-44e0-be5b-37eb4d249cd2" />
-</a></td>
+<td><a href="https://github.com/user-attachments/assets/5c0414e7-203c-44e0-be5b-37eb4d249cd2"><img width="1920" height="1080" alt="Lighting Schedule Monitoring" src="https://github.com/user-attachments/assets/5c0414e7-203c-44e0-be5b-37eb4d249cd2" /></a></td>
 </tr>
-
 <tr>
 <td>Fault Status Monitoring</td>
-<td><a href="https://github.com/user-attachments/assets/8770d350-d47d-40e3-a205-d6334ba81c53"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/8770d350-d47d-40e3-a205-d6334ba81c53" />
-</a></td>
+<td><a href="https://github.com/user-attachments/assets/8770d350-d47d-40e3-a205-d6334ba81c53"><img width="1920" height="1080" alt="Fault Status Monitoring" src="https://github.com/user-attachments/assets/8770d350-d47d-40e3-a205-d6334ba81c53" /></a></td>
 </tr>
-
 <tr>
 <td>Motion Status Monitoring</td>
-<td><a href="https://github.com/user-attachments/assets/9476f195-f492-4026-a461-b63505580867"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/9476f195-f492-4026-a461-b63505580867" />
-</a></td>
+<td><a href="https://github.com/user-attachments/assets/9476f195-f492-4026-a461-b63505580867"><img width="1920" height="1080" alt="Motion Status Monitoring" src="https://github.com/user-attachments/assets/9476f195-f492-4026-a461-b63505580867" /></a></td>
 </tr>
-
 <tr>
 <td>Menu Timeout and Automatic Exit</td>
-<td>
-<a href="https://github.com/user-attachments/assets/4a78c0b0-0d9b-4b52-b7cf-c2631fb8f031">
-<img width="989" height="439" alt="timeout" src="https://github.com/user-attachments/assets/4a78c0b0-0d9b-4b52-b7cf-c2631fb8f031" />
-
-</a>
-</td>
+<td><a href="https://github.com/user-attachments/assets/4a78c0b0-0d9b-4b52-b7cf-c2631fb8f031"><img width="989" height="439" alt="Menu Timeout and Automatic Exit" src="https://github.com/user-attachments/assets/4a78c0b0-0d9b-4b52-b7cf-c2631fb8f031" /></a></td>
 </tr>
-
 </table>
 </details>
 
 <details>
 <summary><b>📁 Proteus Simulation</b></summary>
-
 <br>
 
 <table>
 <tr><th>Screenshot</th><th>Preview</th></tr>
-<tr><td><a href="https://github.com/user-attachments/assets/47634ea4-a6bb-4c2b-9b19-89fc44b859f2">Complete circuit</a></td><td><a href="https://github.com/user-attachments/assets/47634ea4-a6bb-4c2b-9b19-89fc44b859f2"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/47634ea4-a6bb-4c2b-9b19-89fc44b859f2" />
-</a></td></tr>
-<tr><td><a href="https://github.com/user-attachments/assets/089ae81e-7430-4af6-8b6e-bc91f3b2c587">UART status and ADC reading</a></td><td><a href="https://github.com/user-attachments/assets/089ae81e-7430-4af6-8b6e-bc91f3b2c587"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/089ae81e-7430-4af6-8b6e-bc91f3b2c587" />
-
-</a></td></tr>
-<tr><td><a href="https://github.com/user-attachments/assets/a945f4b8-c595-40b0-a117-d7ab6e637434">I2C debugger and status telemetry</a></td><td><a href="https://github.com/user-attachments/assets/a945f4b8-c595-40b0-a117-d7ab6e637434"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a945f4b8-c595-40b0-a117-d7ab6e637434" />
-
-</a></td></tr>
+<tr><td><a href="https://github.com/user-attachments/assets/47634ea4-a6bb-4c2b-9b19-89fc44b859f2">Complete circuit</a></td><td><a href="https://github.com/user-attachments/assets/47634ea4-a6bb-4c2b-9b19-89fc44b859f2"><img width="1920" height="1080" alt="Complete Proteus circuit" src="https://github.com/user-attachments/assets/47634ea4-a6bb-4c2b-9b19-89fc44b859f2" /></a></td></tr>
+<tr><td><a href="https://github.com/user-attachments/assets/089ae81e-7430-4af6-8b6e-bc91f3b2c587">UART status and ADC reading</a></td><td><a href="https://github.com/user-attachments/assets/089ae81e-7430-4af6-8b6e-bc91f3b2c587"><img width="1920" height="1080" alt="UART status and ADC reading" src="https://github.com/user-attachments/assets/089ae81e-7430-4af6-8b6e-bc91f3b2c587" /></a></td></tr>
+<tr><td><a href="https://github.com/user-attachments/assets/a945f4b8-c595-40b0-a117-d7ab6e637434">I2C debugger and status telemetry</a></td><td><a href="https://github.com/user-attachments/assets/a945f4b8-c595-40b0-a117-d7ab6e637434"><img width="1920" height="1080" alt="I2C debugger and status telemetry" src="https://github.com/user-attachments/assets/a945f4b8-c595-40b0-a117-d7ab6e637434" /></a></td></tr>
 </table>
 </details>
+
 <details>
-<summary><b>📁 Circular Buffer / Event Logging </b></summary>
+<summary><b>📁 Circular Buffer / Event Logging</b></summary>
 <br>
 
 <table>
@@ -707,22 +635,22 @@ The dashboard provides real-time monitoring of:
 <th>Screenshot</th>
 <th>Preview</th>
 </tr>
-
 <tr>
 <td><a href="https://github.com/user-attachments/assets/88b5428d-3afb-4788-b4c3-a309514e07a1">Operation 6 – LG Menu</a></td>
-<td><a href="https://github.com/user-attachments/assets/88b5428d-3afb-4788-b4c3-a309514e07a1"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/88b5428d-3afb-4788-b4c3-a309514e07a1" />
-</a></td>
+<td><a href="https://github.com/user-attachments/assets/88b5428d-3afb-4788-b4c3-a309514e07a1"><img width="1920" height="1080" alt="Operation 6 – LG Menu" src="https://github.com/user-attachments/assets/88b5428d-3afb-4788-b4c3-a309514e07a1" /></a></td>
 </tr>
-
 <tr>
 <td><a href="https://github.com/user-attachments/assets/c1e92a8b-3e0c-4d62-b57f-461c99fe7afe">Circular Buffer Event Records</a></td>
-<td><a href="https://github.com/user-attachments/assets/c1e92a8b-3e0c-4d62-b57f-461c99fe7afe"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c1e92a8b-3e0c-4d62-b57f-461c99fe7afe" /></a> <a href="https://github.com/user-attachments/assets/bac57612-b22f-4d79-90b0-0bc564accd08"><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/bac57612-b22f-4d79-90b0-0bc564accd08" /></a></td>
+<td>
+<a href="https://github.com/user-attachments/assets/c1e92a8b-3e0c-4d62-b57f-461c99fe7afe"><img width="1920" height="1080" alt="Circular Buffer Event Records" src="https://github.com/user-attachments/assets/c1e92a8b-3e0c-4d62-b57f-461c99fe7afe" /></a>
+<a href="https://github.com/user-attachments/assets/bac57612-b22f-4d79-90b0-0bc564accd08"><img width="1920" height="1080" alt="Additional Circular Buffer Event Records" src="https://github.com/user-attachments/assets/bac57612-b22f-4d79-90b0-0bc564accd08" /></a>
+</td>
 </tr>
-
 </table>
 </details>
 
 ## 🚀 Future Enhancements
+
 - Authenticated MQTT with TLS encryption and private broker.
 - Robust Wi-Fi reconnection and offline telemetry buffering.
 - JSON telemetry and historical energy analytics.
@@ -731,11 +659,13 @@ The dashboard provides real-time monitoring of:
 - Physical deployment and measured energy savings.
 
 ## 🎓 Learning Outcomes
+
 ARM7 programming, modular Embedded C, GPIO, ADC, RTC, PWM, timers, interrupt handling, LCD and keypad interfacing, serial communication, sensor integration, ESP32 Wi-Fi, MQTT publish-subscribe communication, simulation-to-hardware integration and IoT monitoring.
 
 ---
 
 ## ✨ Creator
+
 **Keerthana Tabjul**  
 ARM7 • Embedded C • ESP32 • Firmware Development • Embedded Systems • IoT
 
