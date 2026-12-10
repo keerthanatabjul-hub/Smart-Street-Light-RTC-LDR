@@ -85,7 +85,8 @@ Streetlights within each zone are controlled together, while the LPC2129 manages
 
 ### Four-Location System Architecture Illustration
 
-![EcoLight Maestro Four-Location System Architecture](docs/images/ecolight-four-location-architecture.svg)
+<img width="1536" height="1024" alt="EcoLight Maestro Smart City Architecture" src="https://github.com/user-attachments/assets/93366d19-3c9f-4cad-acda-df551f88f894" />
+
 
 ### Overall Controller Architecture
 
