@@ -2,6 +2,7 @@
 <div align="center">
 
 # 💡 EcoLight Maestro
+
 ### RTC-Based Adaptive Smart Street Lighting System with IoT Monitoring
 
 **Smart lighting • Adaptive control • Live IoT telemetry**
@@ -13,11 +14,14 @@
 ![Proteus](https://img.shields.io/badge/Simulation-Proteus-16A34A?style=for-the-badge)
 ![Keil](https://img.shields.io/badge/IDE-Keil%20uVision-F59E0B?style=for-the-badge)
 
-**4 lighting zones · 3 configurable thresholds · 4 brightness levels**
+**4 Lighting Zones · 3 Configurable Thresholds · 4 Brightness Levels**
 
 [Features](#-implemented-features) •
 [Architecture](#-system-architecture) •
-[Calibration](#-user-configurable-ldr-threshold-calibration) •
+[Calibration](#-ldr-threshold-calibration) •
+[Firmware](#-firmware-source-code) •
+[ESP32 MQTT](#-esp32-mqtt-gateway) •
+[Proteus](#-proteus-simulation) •
 [Demonstration](#-project-demonstration) •
 [Screenshots](#-screenshots)
 
@@ -181,7 +185,7 @@ TIME LIMIT OVER
 RESUMING...
 ```
 
-## 🌗 User-Configurable LDR Threshold Calibration
+## 🌗 LDR Threshold Calibration
 
 The system uses a 10-bit ADC with a range of 0–1023.
 
@@ -230,23 +234,6 @@ else
 ```
 
 This is an illustrative representation. Refer to the actual firmware in `brightness.c` for the exact implementation.
-
-### Brightness Calibration Figure
-
-<details>
-<summary><b>🌗 Click to view LDR threshold calibration screenshots</b></summary>
-
-![Threshold Calibration 1](https://github.com/user-attachments/assets/d0811755-f98a-4776-9d2b-188ef1177750)
-
-![Threshold Calibration 2](https://github.com/user-attachments/assets/a4db90a7-af34-4d83-b7a5-fc48aff8670e)
-
-![Threshold Calibration 3](https://github.com/user-attachments/assets/f396fafe-7af1-4f3f-801b-a928b61763be)
-
-![Threshold Calibration 4](https://github.com/user-attachments/assets/a16340ba-d9da-4ada-b58f-880a2fd34091)
-
-![Threshold Calibration 5](https://github.com/user-attachments/assets/f74a2950-b195-405b-845e-75bcb9027d79)
-
-</details>
 
 ### Calibration Workflow
 
@@ -326,29 +313,164 @@ ON TIME SAVED
 | LCD | Local system display |
 | Keypad | Configuration and navigation |
 
-## 🌐 ESP32 and MQTT Integration
+---
+
+# 💻 Firmware Source Code
+
+**Click any filename to open its source code directly on GitHub.**
+
+Repository: [Smart-Street-Light-RTC-LDR](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR)
+
+### Main Application
+
+| File | Responsibility |
+|---|---|
+| [main.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/main.c) | Main program entry point |
+| [app.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/app.c) | Application logic |
+| [app.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/app.h) | Application declarations |
+| [streetlight.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/streetlight.c) | Streetlight control |
+| [streetlight.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/streetlight.h) | Streetlight declarations |
+
+### ADC and Brightness Control
+
+| File | Responsibility |
+|---|---|
+| [adc.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/adc.c) | ADC configuration and reading |
+| [adc.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/adc.h) | ADC declarations |
+| [brightness.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/brightness.c) | Brightness decision logic |
+| [brightness.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/brightness.h) | Brightness declarations |
+| [pwm.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/pwm.c) | PWM-related control |
+| [pwm.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/pwm.h) | PWM declarations |
+| [led.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/led.c) | LED control |
+| [led.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/led.h) | LED declarations |
+
+### RTC and Scheduling
+
+| File | Responsibility |
+|---|---|
+| [rtc.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/rtc.c) | RTC handling |
+| [rtc.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/rtc.h) | RTC declarations |
+| [scheduler.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/scheduler.c) | Lighting schedule |
+| [scheduler.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/scheduler.h) | Scheduler declarations |
+| [date_utils.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/date_utils.c) | Date utilities |
+| [date_utils.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/date_utils.h) | Date utility declarations |
+
+### Motion, Fault and Alarm
+
+| File | Responsibility |
+|---|---|
+| [motion.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/motion.c) | Motion input handling |
+| [motion.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/motion.h) | Motion declarations |
+| [fault.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/fault.c) | Fault monitoring |
+| [fault.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/fault.h) | Fault declarations |
+| [alarm.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/alarm.c) | Alarm handling |
+| [alarm.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/alarm.h) | Alarm declarations |
+
+### LCD and Keypad Interface
+
+| File | Responsibility |
+|---|---|
+| [lcd.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/lcd.c) | LCD interface |
+| [lcd.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/lcd.h) | LCD declarations |
+| [kpm.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/kpm.c) | Keypad interface |
+| [kpm.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/kpm.h) | Keypad declarations |
+| [ui_mannager.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/ui_mannager.c) | User-interface management |
+| [ui_mannager.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/ui_mannager.h) | User-interface declarations |
+
+### Configuration and EEPROM
+
+| File | Responsibility |
+|---|---|
+| [config.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/config.c) | Configuration handling |
+| [config.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/config.h) | Configuration declarations |
+| [config_storage.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/config_storage.c) | Configuration storage |
+| [config_storage.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/config_storage.h) | Storage declarations |
+| [eeprom.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/eeprom.c) | EEPROM communication |
+| [eeprom.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/eeprom.h) | EEPROM declarations |
+| [i2c.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/i2c.c) | I2C communication |
+| [i2c.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/i2c.h) | I2C declarations |
+
+### Event Logger and Communication
+
+| File | Responsibility |
+|---|---|
+| [event_logger.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/event_logger.c) | Circular buffer event logging |
+| [event_logger.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/event_logger.h) | Event logger declarations |
+| [uart_monitor.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/uart_monitor.c) | UART monitoring |
+| [uart_monitor.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/uart_monitor.h) | UART monitor declarations |
+| [soft_uart.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/soft_uart.c) | Software UART |
+| [soft_uart.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/soft_uart.h) | Software UART declarations |
+
+### SPI and Lighting Zones
+
+| File | Responsibility |
+|---|---|
+| [spi_shift.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/spi_shift.c) | Shift-register communication |
+| [spi_shift.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/spi_shift.h) | Shift-register declarations |
+| [zone_light_spi.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/zone_light_spi.c) | Zone lighting interface |
+| [zone_light_spi.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/zone_light_spi.h) | Zone lighting declarations |
+
+### Timers, Delays and Pin Configuration
+
+| File | Responsibility |
+|---|---|
+| [delay.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/delay.c) | Delay functions |
+| [delay.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/delay.h) | Delay declarations |
+| [timer.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/timer.c) | Timer functions |
+| [timer.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/timer.h) | Timer declarations |
+| [eint.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/eint.c) | External interrupt handling |
+| [eint.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/eint.h) | External interrupt declarations |
+| [pin_connect_block.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/pin_connect_block.c) | Pin configuration |
+| [pin_connect_block.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/pin_connect_block.h) | Pin configuration declarations |
+
+## 📄 Supporting Header Files
+
+| Header File | Link |
+|---|---|
+| adc_defines.h | [Open](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/adc_defines.h) |
+| defines.h | [Open](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/defines.h) |
+| kpm_defines.h | [Open](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/kpm_defines.h) |
+| lcd_defines.h | [Open](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/lcd_defines.h) |
+| i2c_defines.h | [Open](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/i2c_defines.h) |
+| pin_fun_defines.h | [Open](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/pin_fun_defines.h) |
+| types.h | [Open](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/types.h) |
+| britness.h | [Open](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/britness.h) |
+
+---
+
+# 🌐 ESP32 MQTT Gateway
 
 The ESP32 works as an IoT communication gateway between LPC2129 and the MQTT broker.
 
-### Communication Flow
+### ESP32 Firmware
 
-1. LPC2129 generates system telemetry.
-2. UART transmits information at 9600 baud.
-3. ESP32 receives UART data.
-4. ESP32 connects to Wi-Fi.
-5. ESP32 publishes telemetry to HiveMQ.
-6. Dashboard subscribes to the MQTT topic.
-7. Live information is displayed in the browser.
+**Source directory:**
 
-### MQTT Publish–Subscribe Flow
+[📂 Open ESP32 MQTT Firmware Folder](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/tree/main/smart_streetlight_mqtt)
 
-```mermaid
-flowchart LR
-    A[LPC2129] -->|UART 9600| B[ESP32]
-    B -->|Wi-Fi| C[HiveMQ MQTT Broker]
-    C -->|MQTT Subscription| D[Web Dashboard]
-    C -->|MQTT Subscription| E[Mobile Client]
+**Direct source code:**
+
+[💻 Open smart_streetlight_mqtt.ino](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/smart_streetlight_mqtt/smart_streetlight_mqtt.ino)
+
+### ESP32 Firmware Responsibilities
+
+- Wi-Fi connection.
+- UART data reception.
+- MQTT broker connection.
+- MQTT topic publishing.
+- Reconnection handling.
+- Telemetry forwarding.
+
+### Libraries
+
+```cpp
+#include <WiFi.h>
+#include <PubSubClient.h>
 ```
+
+Configure your own Wi-Fi credentials before uploading.
+
+**Never upload personal Wi-Fi passwords or private credentials to GitHub.**
 
 ### MQTT Configuration
 
@@ -367,23 +489,47 @@ flowchart LR
 
 The demonstration uses the public HiveMQ broker over TCP port 1883. This is suitable for demonstration, not secure production deployment.
 
-### Example Telemetry
+### MQTT Communication Flow
 
-```text
-========== ECOLIGHT STATUS ==========
-TIME: 18:00:30
-DATE: 16/05/2026
-MODE: AUTO
-ON TIME: 18:00
-OFF TIME: 06:00
-ADC: 341
-THRESHOLDS: T100=300 T60=600 T30=850
-DISPLAY B: 60%
-ZONE BRIGHTNESS: Z1=60% Z2=60% Z3=60% Z4=60%
-MOTION: Z1=0 Z2=0 Z3=0 Z4=0
-FAULT: NO FAULT
-ALARM: IDLE
+```mermaid
+flowchart LR
+    A[LPC2129] -->|UART 9600| B[ESP32]
+    B -->|Wi-Fi| C[HiveMQ MQTT Broker]
+    C -->|MQTT Subscription| D[Web Dashboard]
+    C -->|MQTT Subscription| E[Mobile Client]
 ```
+
+### Live Dashboard
+
+[🌐 Open EcoLight Maestro Live Dashboard](https://keerthanatabjul-hub.github.io/Smart-Street-Light-RTC/mqtt_dashboard/ecolight.html)
+
+[📄 View Dashboard HTML Source Code](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/mqtt_dashboard/ecolight.html)
+
+## 🔬 Proteus Simulation
+
+The LPC2129 firmware is simulated using Proteus Design Suite.
+
+### Proteus Project Files
+
+| File | Description |
+|---|---|
+| [mini_project.pdsprj](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/proteus_simulation/mini_project.pdsprj) | Proteus simulation project |
+| [Street_Light.hex](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/proteus_simulation/Street_Light.hex) | LPC2129 program HEX file |
+
+[📂 Open Proteus Simulation Folder](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/tree/main/proteus_simulation)
+
+### How to Run Proteus Simulation
+
+1. Open the Proteus project file from GitHub.
+2. Download `mini_project.pdsprj` and `Street_Light.hex`.
+3. Open the project using Proteus Design Suite.
+4. Configure the LPC2129 program file path to the HEX file.
+5. Configure COMPIM with the appropriate COM port.
+6. Set serial communication to 9600 baud, 8N1.
+7. Start the simulation.
+8. Observe the streetlight controller operation.
+
+**Note:** GitHub does not execute Proteus projects inside the browser. Download the project and open it using Proteus Design Suite to view and run the simulation.
 
 ## 🛠️ Tools and Technologies
 
@@ -498,86 +644,16 @@ Smart-Street-Light-RTC-LDR/
     └── ecolight.html
 ```
 
-## 🧩 Firmware File Information
+## 🧰 Keil Project Files
 
-| File | Responsibility |
+| File | Description |
 |---|---|
-| main.c | Main program entry point |
-| app.c / app.h | Application logic |
-| adc.c / adc.h | ADC configuration and reading |
-| brightness.c / brightness.h | Brightness decision logic |
-| rtc.c / rtc.h | RTC handling |
-| scheduler.c / scheduler.h | Lighting schedule |
-| motion.c / motion.h | Motion input handling |
-| fault.c / fault.h | Fault monitoring |
-| alarm.c / alarm.h | Alarm handling |
-| lcd.c / lcd.h | LCD interface |
-| kpm.c / kpm.h | Keypad interface |
-| pwm.c / pwm.h | PWM-related control |
-| i2c.c / i2c.h | I2C communication |
-| eeprom.c / eeprom.h | EEPROM communication |
-| config.c / config.h | Configuration handling |
-| config_storage.c / config_storage.h | Configuration storage |
-| event_logger.c / event_logger.h | Circular buffer event logging |
-| uart_monitor.c / uart_monitor.h | UART monitoring |
-| soft_uart.c / soft_uart.h | Software UART |
-| spi_shift.c / spi_shift.h | Shift-register communication |
-| zone_light_spi.c / zone_light_spi.h | Zone lighting interface |
-| ui_mannager.c / ui_mannager.h | User-interface management |
-| date_utils.c / date_utils.h | Date utilities |
-| delay.c / delay.h | Delay functions |
-| timer.c / timer.h | Timer functions |
-| pin_connect_block.c / pin_connect_block.h | Pin configuration |
-| streetlight.c / streetlight.h | Streetlight control |
-| led.c / led.h | LED control |
-
-## 📡 ESP32 MQTT Gateway Firmware
-
-**Location:**
-
-```text
-smart_streetlight_mqtt/smart_streetlight_mqtt.ino
-```
-
-The ESP32 firmware handles:
-
-- Wi-Fi connection.
-- UART data reception.
-- MQTT broker connection.
-- MQTT topic publishing.
-- Reconnection handling.
-- Telemetry forwarding.
-
-### Libraries
-
-```cpp
-#include <WiFi.h>
-#include <PubSubClient.h>
-```
-
-Configure your own Wi-Fi credentials before uploading.
-
-**Never upload personal Wi-Fi passwords or private credentials to GitHub.**
-
-## 📄 Supporting Headers
-
-- `adc_defines.h`
-- `defines.h`
-- `kpm_defines.h`
-- `lcd_defines.h`
-- `i2c_defines.h`
-- `pin_fun_defines.h`
-- `types.h`
-- `britness.h`
-
-## 🧰 Keil Project and Generated Files
-
-- `Smart_Street_Light.uvproj`
-- `Smart_Street_Light.lnp`
-- `Smart_Street_Light.sct`
-- `Street_Light.lnp`
-- `Street_Light.sct`
-- `Startup.s`
+| [Smart_Street_Light.uvproj](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/Smart_Street_Light.uvproj) | Keil project |
+| [Smart_Street_Light.lnp](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/Smart_Street_Light.lnp) | Linker input |
+| [Smart_Street_Light.sct](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/Smart_Street_Light.sct) | Scatter file |
+| [Street_Light.lnp](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/Street_Light.lnp) | Linker input |
+| [Street_Light.sct](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/Street_Light.sct) | Scatter file |
+| [Startup.s](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/Startup.s) | Startup assembly |
 
 Keil may also generate intermediate files such as `.crf` and `.d`.
 
@@ -602,7 +678,7 @@ proteus_simulation/mini_project.pdsprj
 Select:
 
 ```text
-Street_Light.hex
+proteus_simulation/Street_Light.hex
 ```
 
 Configure it as the LPC2129 program file in Proteus.
@@ -618,9 +694,7 @@ Configure it as the LPC2129 program file in Proteus.
 
 Open:
 
-```text
-smart_streetlight_mqtt/smart_streetlight_mqtt.ino
-```
+[smart_streetlight_mqtt.ino](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/smart_streetlight_mqtt/smart_streetlight_mqtt.ino)
 
 Configure Wi-Fi credentials and upload using Arduino IDE.
 
@@ -659,24 +733,11 @@ flowchart LR
 - Supports continuous event logging.
 - Reuses memory through wrap-around indexing.
 
-### Circular Buffer Architecture
-
-<details>
-<summary><b>🔄 Click to view circular buffer screenshots</b></summary>
-
-![Circular Buffer 1](https://github.com/user-attachments/assets/88b5428d-3afb-4788-b4c3-a309514e07a1)
-
-![Circular Buffer 2](https://github.com/user-attachments/assets/c1e92a8b-3e0c-4d62-b57f-461c99fe7afe)
-
-![Circular Buffer 3](https://github.com/user-attachments/assets/bac57612-b22f-4d79-90b0-0bc564accd08)
-
-</details>
-
 ### Related Firmware Files
 
-- `event_logger.c`
-- `event_logger.h`
-- `ui_mannager.c`
+- [event_logger.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/event_logger.c)
+- [event_logger.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/event_logger.h)
+- [ui_mannager.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/ui_mannager.c)
 
 ## 🎥 Project Demonstration
 
@@ -696,7 +757,7 @@ flowchart LR
 
 ## 📸 Screenshots
 
-All screenshots below are collapsed by default. Click a title to view its images.
+All screenshots are collapsed by default. Click each title to view its images.
 
 <details>
 <summary><b>🖥️ LCD Display</b></summary>
@@ -819,6 +880,8 @@ It displays:
 
 [🌐 Open Live EcoLight Maestro Dashboard](https://keerthanatabjul-hub.github.io/Smart-Street-Light-RTC/mqtt_dashboard/ecolight.html)
 
+[📄 View Dashboard Source Code](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/mqtt_dashboard/ecolight.html)
+
 ## 🔮 Future Enhancements
 
 - Secure MQTT communication using TLS.
@@ -859,7 +922,7 @@ Through this project, I gained practical experience in:
 
 Embedded Systems | ARM7 | Embedded C | IoT | ESP32 | MQTT
 
-**GitHub:** [keerthanatabjul-hub](https://github.com/keerthanatabjul-hub)
+**GitHub Profile:** [keerthanatabjul-hub](https://github.com/keerthanatabjul-hub)
 
 **Project Repository:** [EcoLight Maestro – Smart Street Light RTC LDR](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR)
 
