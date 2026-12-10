@@ -1,143 +1,233 @@
-<div align="center">💡 EcoLight Maestro
+<div align="center">
 
-RTC-Based Adaptive Smart Street Lighting System with IoT Monitoring
+# 💡 EcoLight Maestro
+### RTC-Based Adaptive Smart Street Lighting System with IoT Monitoring
 
-Smart lighting • Adaptive control • Live IoT telemetry
+**Smart lighting • Adaptive control • Live IoT telemetry**
 
-"ARM7" (https://img.shields.io/badge/ARM7-LPC2129-2563EB?style=for-the-badge)
-"Embedded C" (https://img.shields.io/badge/Embedded-C-00599C?style=for-the-badge&logo=c)
-"ESP32" (https://img.shields.io/badge/ESP32-WiFi-E7352C?style=for-the-badge&logo=espressif)
-"MQTT" (https://img.shields.io/badge/MQTT-HiveMQ-660066?style=for-the-badge)
-"Proteus" (https://img.shields.io/badge/Simulation-Proteus-16A34A?style=for-the-badge)
-"Keil" (https://img.shields.io/badge/IDE-Keil%20uVision-F59E0B?style=for-the-badge)
+![ARM7](https://img.shields.io/badge/ARM7-LPC2129-2563EB?style=for-the-badge)
+![Embedded C](https://img.shields.io/badge/Embedded-C-00599C?style=for-the-badge&logo=c)
+![ESP32](https://img.shields.io/badge/ESP32-WiFi-E7352C?style=for-the-badge&logo=espressif)
+![MQTT](https://img.shields.io/badge/MQTT-HiveMQ-660066?style=for-the-badge)
+![Proteus](https://img.shields.io/badge/Simulation-Proteus-16A34A?style=for-the-badge)
+![Keil](https://img.shields.io/badge/IDE-Keil%20uVision-F59E0B?style=for-the-badge)
 
-4 lighting zones · 3 configurable thresholds · 4 brightness levels
+**4 lighting zones · 3 configurable thresholds · 4 brightness levels**
 
-"Features" (#-implemented-features) • "Architecture" (#-system-architecture) • "Calibration" (#-user-configurable-ldr-threshold-calibration) • "Demonstration" (#-project-demonstration) • "Screenshots" (#-screenshots)
+[Features](#-implemented-features) • [Architecture](#-system-architecture) • [Calibration](#-user-configurable-ldr-threshold-calibration) • [Demonstration](#-project-demonstration) • [Screenshots](#-screenshots)
 
-</div>---
+</div>
 
-📖 Project Overview
+---
 
-EcoLight Maestro is an embedded street lighting prototype designed to reduce unnecessary lighting by combining RTC-based scheduling, ambient light measurement, adaptive brightness and zone-wise motion detection.
+## 📌 Project Overview
 
-A password-protected LCD and keypad interface enables local configuration. An ESP32 gateway extends the LPC2129 Proteus simulation to live mobile and laptop monitoring through HiveMQ MQTT.
+EcoLight Maestro is an RTC-based adaptive smart street lighting system developed using the LPC2129 ARM7 microcontroller and Embedded C.
 
-✨ Implemented Features
+The system automatically controls streetlight brightness based on ambient light intensity, RTC scheduling, and zone-wise motion monitoring.
 
-Feature| Description
-RTC scheduling| Configurable ON and OFF times, date and time management
-Automatic mode| Lighting decisions based on schedule and ambient light
-Manual mode| Local manual lighting operation
-Adaptive brightness| 0%, 30%, 60% and 100% brightness levels
-Threshold editing| Configurable ADC thresholds T100, T60 and T30
-Four-zone lighting| Individual brightness status for Z1–Z4
-Motion detection| Zone-wise motion monitoring and adaptive lighting
-Password protection| Password-based access to configuration menus
-Change password| Local password modification through keypad
-Status display (STS)| View operating status, faults, motion and lighting schedule
-Fault monitoring| Fault status and alarm indication
-Menu exit| Option 8 exits the applicable configuration menu
-IoT monitoring| UART-to-MQTT telemetry via ESP32 and HiveMQ
-Circular buffer event logging| Stores the 10 most recent system events with automatic overwrite of the oldest record
-Automatic menu timeout| Exits the configuration interface and resumes normal lighting operation
+It supports four lighting zones with four brightness levels:
 
-🏗️ System Architecture
+- 100% brightness
+- 60% brightness
+- 30% brightness
+- 0% brightness (OFF)
 
+The system also provides a password-protected LCD and keypad interface for configuration, status monitoring, threshold calibration, and event logging.
+
+An ESP32 acts as an IoT gateway, receiving UART telemetry from the LPC2129 and publishing the data to the HiveMQ MQTT broker. A web dashboard displays live system information.
+
+## ✨ Implemented Features
+
+| Feature | Description |
+|---|---|
+| Adaptive Lighting | Automatic brightness control using LDR sensor readings |
+| RTC Scheduling | Configurable ON/OFF schedule |
+| Four Lighting Zones | Independent zone-wise lighting control |
+| Four Brightness Levels | 0%, 30%, 60%, and 100% |
+| LDR Calibration | Three configurable ADC thresholds |
+| Motion Monitoring | Zone-wise motion monitoring |
+| AUTO/MANUAL Mode | Automatic and manual operation |
+| LCD Interface | Real-time status and configuration display |
+| Keypad Interface | Menu navigation and user configuration |
+| Password Protection | Secure access to configuration menus |
+| Password Change | Change the existing password |
+| Fault Monitoring | Fault status and alarm indication |
+| Event Logger | Fixed-size circular buffer storing up to 10 operations |
+| Automatic Timeout | Automatic exit from inactive menus |
+| IoT Monitoring | ESP32-based Wi-Fi and MQTT integration |
+| Live Dashboard | Browser-based monitoring through MQTT |
+
+## 🏗️ System Architecture
+
+```mermaid
 flowchart TD
-    LDR[LDR sensor] --> MCU[LPC2129 ARM7]
-    RTC[RTC scheduling] --> MCU
-    MOT[Zone motion inputs] --> MCU
-    KEY[Keypad and external interrupt] --> MCU
-    MCU --> LCD[LCD status and configuration]
-    MCU --> LED[Four-zone LED brightness control]
-    MCU --> ALARM[Fault and alarm indication]
-    MCU --> UART[UART 9600 baud]
-    UART --> COM[Proteus COMPIM and PC COM port]
-    COM --> ESP[Physical ESP32 gateway]
-    ESP -->|Wi-Fi and MQTT| BROKER[HiveMQ broker]
-    BROKER --> MOBILE[Mobile MQTT client]
-    BROKER --> PC[Laptop MQTT client]
+    A[LDR Sensor] --> B[LPC2129 ARM7]
+    C[RTC Module] --> B
+    D[Motion Sensors] --> B
+    E[Keypad] --> B
 
-⚙️ Working Principle
+    B --> F[LCD Display]
+    B --> G[Four Lighting Zones]
+    B --> H[Fault and Alarm]
+    B --> I[UART Communication]
 
-1. Read ambient light through the LDR and ADC.
-2. Read RTC date and time and evaluate the configured lighting schedule.
-3. Determine brightness according to operating mode, thresholds and motion inputs.
-4. Update the four lighting zones and LCD status.
-5. Monitor fault and alarm conditions.
-6. Allow authorized users to edit configuration through the keypad.
-7. Transmit status lines through UART to the ESP32 gateway for MQTT publishing.
+    I --> J[ESP32 Gateway]
+    J --> K[Wi-Fi]
+    K --> L[HiveMQ MQTT Broker]
+    L --> M[Web Dashboard]
+    L --> N[Mobile Monitoring]
+```
 
-Firmware Flowchart
+### Main Controller
 
+**LPC2129 ARM7**
+
+Responsible for:
+
+- Reading ADC values from the LDR sensor.
+- Reading RTC time and date.
+- Evaluating the lighting schedule.
+- Processing motion inputs.
+- Controlling four lighting zones.
+- Updating LCD and keypad menus.
+- Monitoring system faults.
+- Sending telemetry through UART.
+
+### IoT Gateway
+
+**ESP32**
+
+Responsible for:
+
+- Receiving UART data from LPC2129.
+- Connecting to Wi-Fi.
+- Publishing telemetry to HiveMQ using MQTT.
+- Maintaining MQTT connectivity.
+- Sending data to the live web dashboard.
+
+## ⚙️ Working Principle
+
+1. The LPC2129 reads the ambient light intensity through the ADC.
+2. The RTC provides the current time and date.
+3. The scheduler checks whether the configured lighting schedule is active.
+4. The firmware evaluates the ADC value against the configured thresholds.
+5. Motion inputs are monitored for the four lighting zones.
+6. The controller updates brightness and zone outputs.
+7. LCD displays the current system status.
+8. System telemetry is transmitted to the ESP32 through UART.
+9. ESP32 publishes the received information to the HiveMQ MQTT broker.
+10. The web dashboard displays the live system information.
+
+## 🔄 Firmware Flowchart
+
+```mermaid
 flowchart TD
-    A([Start]) --> B[Initialize peripherals]
-    B --> C[Read RTC, ADC and motion inputs]
-    C --> D{Operating mode}
-    D -->|AUTO| E[Evaluate schedule and thresholds]
-    D -->|MANUAL| F[Apply manual settings]
-    E --> G[Update zone brightness]
-    F --> G
-    G --> H[Monitor faults and alarm]
-    H --> I[Update LCD and UART telemetry]
-    I --> C
+    A([Power ON]) --> B[Initialize LPC2129 Peripherals]
+    B --> C[Initialize LCD, Keypad, ADC, RTC]
+    C --> D[Initialize UART and Lighting Zones]
+    D --> E[Read LDR ADC Value]
+    E --> F[Read RTC Time and Date]
+    F --> G{Schedule Active?}
 
-🔐 Local Configuration and Status Interface
+    G -->|No| H[Turn OFF Scheduled Lighting]
+    G -->|Yes| I[Evaluate ADC Thresholds]
 
-Function| Purpose
-Password entry| Restrict access to settings
-Password change| Update local access password
-RTC editing| Set hour, minute, second, day, date, month and year
-ON time| Configure street light activation time
-OFF time| Configure street light deactivation time
-Threshold setting| Edit ADC brightness thresholds
-STS display| Inspect brightness, motion, faults and schedule
-Exit (8)| Leave the applicable menu
+    I --> J[Determine Brightness Level]
+    J --> K[Check Zone Motion Inputs]
+    K --> L[Update Lighting Zones]
+    L --> M[Update LCD and System Status]
+    M --> N[Monitor Fault and Alarm]
+    N --> O[Send UART Telemetry]
+    O --> P[Process Keypad Input]
+    P --> Q{Configuration Requested?}
 
-📊 System Status Monitoring
+    Q -->|Yes| R[Execute Configuration Menu]
+    Q -->|No| E
+    R --> E
+    H --> E
+```
 
-The STS operation provides real-time system status through the keypad-based LCD interface.
+## 🖥️ Local Configuration and Status Interface
 
-The following parameters can be monitored:
+The LCD and keypad provide a local interface to interact with the streetlight controller.
 
-- Zone Brightness Monitoring: Displays the individual brightness levels of all four zones (Z1, Z2, Z3 and Z4).
-- Lighting Schedule Monitoring: Displays the configured ON and OFF times.
-- Fault Status Monitoring: Displays the current system fault condition.
-- Motion Status Monitoring: Displays whether motion is detected or not.
+The user can access configuration and monitoring options through the menu.
 
-This feature provides local system diagnostics without requiring an external MQTT dashboard.
+### Available Operations
 
-⏳ Automatic Menu Timeout and System Resumption
+- View system status.
+- Configure RTC scheduling.
+- Change operating mode.
+- Configure LDR thresholds.
+- Monitor four lighting zones.
+- View motion status.
+- Check fault and alarm information.
+- Change password.
+- View event logger information.
+- Exit the menu.
 
-- Automatically exits the configuration interface when the permitted time limit expires.
-- Displays "TIME LIMIT OVER" and "RESUMING..." on the LCD.
-- Returns the system to normal street lighting operation.
-- Prevents the system from remaining indefinitely in the configuration interface.
+## 📊 System Status Monitoring
 
-🎚️ User-Configurable LDR Threshold Calibration
+The system status menu provides information about:
 
-The LPC2129 reads the LDR using its 10-bit ADC (0–1023). The system uses three independently configurable thresholds: T100, T60 and T30 to determine four brightness levels during the active lighting schedule in AUTO mode.
+- Current date and time.
+- AUTO/MANUAL operating mode.
+- Configured ON/OFF schedule.
+- ADC value.
+- Current brightness level.
+- Four-zone brightness status.
+- Motion status.
+- Fault status.
+- Alarm status.
 
-Configurable Threshold Values
+## ⏱️ Automatic Menu Timeout and System Resumption
 
-Threshold| Demonstrated setting| Input range
-T100| 300| 0–1023
-T60| 600| 0–1023
-T30| 850| 0–1023
+The configuration menu includes an automatic timeout mechanism.
 
-ADC-Based Brightness Decision Logic
+If the user does not provide input within the configured time limit, the system exits the menu and resumes normal operation.
 
-The firmware evaluates the ADC reading against the three threshold values. For the intermediate brightness levels, two threshold conditions are checked together to identify the corresponding ADC range.
+The LCD displays:
 
-ADC condition| Threshold comparison| Base brightness
-ADC ≤ T100| Below or equal to T100| 100%
-T100 < ADC ≤ T60| Between T100 and T60| 60%
-T60 < ADC ≤ T30| Between T60 and T30| 30%
-ADC > T30| Above T30| 0% (OFF)
+```text
+TIME LIMIT OVER
+RESUMING...
+```
 
-Illustrative C logic for the threshold-range operation:
+This allows the automatic lighting control process to continue without requiring manual menu exit.
 
+## 🌗 User-Configurable LDR Threshold Calibration
+
+The system uses a 10-bit ADC with a range of 0–1023.
+
+Three configurable thresholds determine the brightness level:
+
+| Threshold | Example Value |
+|---|---:|
+| T100 | 300 |
+| T60 | 600 |
+| T30 | 850 |
+
+### Brightness Decision Logic
+
+| ADC Condition | Brightness |
+|---|---:|
+| ADC ≤ T100 | 100% |
+| T100 < ADC ≤ T60 | 60% |
+| T60 < ADC ≤ T30 | 30% |
+| ADC > T30 | 0% (OFF) |
+
+The intended threshold order is:
+
+```text
+T100 < T60 < T30
+```
+
+The values above are example calibration values and can be changed through the configuration menu.
+
+### Illustrative C Logic
+
+```c
 if (adc_value <= T100)
 {
     brightness = 100;
@@ -154,90 +244,151 @@ else
 {
     brightness = 0;
 }
+```
 
-Here, the 60% condition checks both T100 and T60, while the 30% condition checks both T60 and T30. This identifies the ADC range between the two thresholds.
+*This is an illustrative representation of the threshold decision logic. Refer to the actual firmware implementation in `brightness.c` for the exact conditions used.*
 
-Therefore, the project uses three configurable thresholds and four brightness states.
+### Brightness Calibration Figure
 
-Exact equality handling at threshold boundaries depends on the firmware comparisons. Motion and fault logic may affect the final zone outputs. The intended calibration order is T100 < T60 < T30; enforcement of this order has not been verified in source code.
-
-Brightness Calibration Figure
-
+```mermaid
 flowchart TD
-    A[Read LDR ADC Value] --> B{ADC <= T100?}
+    A[Read ADC Value] --> B{ADC <= T100?}
     B -->|Yes| C[100% Brightness]
     B -->|No| D{ADC <= T60?}
     D -->|Yes| E[60% Brightness]
     D -->|No| F{ADC <= T30?}
     F -->|Yes| G[30% Brightness]
-    F -->|No| H[0% - OFF]
+    F -->|No| H[0% Brightness - OFF]
+```
 
-Calibration Workflow
+### Calibration Workflow
 
-1. Enter the password-protected configuration menu using the keypad.
-2. Select threshold calibration and view the existing values ("OLD T100:300", "T60:600 T30:850").
-3. Enter T100, T60 and T30 individually using the LCD prompts and matrix keypad.
-4. Observe "CAL UPDATED" after the calibration operation.
-5. Return to normal operation and monitor ADC readings and brightness through STS, UART and MQTT.
+1. Enter the password-protected configuration menu.
+2. Select the LDR threshold calibration option.
+3. Enter the required threshold values.
+4. Save the updated configuration.
+5. The LCD displays `CAL UPDATED`.
+6. The updated threshold configuration is used by the lighting control logic.
 
-This allows calibration without rebuilding the firmware. The Proteus I2C debugger shows EEPROM-bus transactions; persistence after a power cycle has not been independently verified.
+The firmware includes EEPROM-related storage functionality. Persistence across power cycles should be verified against the actual hardware and firmware configuration.
 
-Demonstrated Simulation Results
+## 🧪 Demonstrated Simulation Results
 
-Test| Observed result
-ADC = 341| Display brightness 60%
-ADC = 682| Display brightness 30%
-Threshold configuration| LCD displays "CAL UPDATED"
-ON-time configuration| LCD displays "ON TIME SAVED"
-Active schedule| ON 18:00, OFF 06:00, AUTO mode
-Motion status| Z1=0, Z2=0, Z3=0, Z4=0
-Fault and alarm status| NO FAULT, IDLE
+Example telemetry from the simulation:
 
-The 682 ADC test is shown in the Proteus virtual terminal at simulated time 18:02:40 on 16/05/2026. These are prototype simulation observations, not measured field performance.
+```text
+========== ECOLIGHT STATUS ==========
 
-🧠 LPC2129 Peripherals and Interfaces
+TIME: 18:00:30
+DATE: 16/05/2026
 
-Peripheral / interface| Application
-GPIO| LED, keypad, LCD and digital input interfacing
-ADC| LDR ambient light measurement
-RTC| Date, time and lighting schedule
-PWM / timers| Brightness control and timing
-External interrupt (EINT0)| Menu activation and user interaction
-UART| Serial telemetry to the ESP32 gateway
-SPI / serial shift register| LED output expansion
-I2C / EEPROM| Configuration storage interface
+MODE: AUTO
 
-📡 ESP32 and MQTT Integration
+ON TIME: 18:00
+OFF TIME: 06:00
 
-The ESP32 receives newline-delimited UART data at 9600 baud, trims whitespace, ignores empty messages and publishes each valid line to HiveMQ. The MQTT client checks connectivity and retries MQTT connections when disconnected.
+ADC: 341
 
-Parameter| Configuration
-Wi-Fi mode| Station (WIFI_STA)
-MQTT library| PubSubClient
-Broker| broker.hivemq.com
-TCP port| 1883 (unencrypted demonstration)
-Topic| "esp32/a7a9f4/streetlight"
-Publish QoS| 0
-Client ID| MAC-derived identifier
-MQTT packet buffer| 1024 bytes
+THRESHOLDS:
+T100=300
+T60=600
+T30=850
 
-MQTT Publish–Subscribe Flow
+DISPLAY B: 60%
 
-sequenceDiagram
-    participant L as LPC2129
-    participant E as ESP32
-    participant H as HiveMQ
-    participant M as Mobile
-    participant P as Laptop
-    M->>H: Subscribe to topic
-    P->>H: Subscribe to topic
-    L->>E: UART status line
-    E->>H: MQTT PUBLISH
-    H-->>M: Forward telemetry
-    H-->>P: Forward telemetry
+ZONE BRIGHTNESS:
+Z1=60%
+Z2=60%
+Z3=60%
+Z4=60%
 
-Example Telemetry
+MOTION:
+Z1=0
+Z2=0
+Z3=0
+Z4=0
 
+FAULT: NO FAULT
+ALARM: IDLE
+```
+
+Additional demonstrated menu messages include:
+
+```text
+CAL UPDATED
+ON TIME SAVED
+```
+
+Example calibration observations:
+
+| ADC Value | Displayed Brightness |
+|---:|---:|
+| 341 | 60% |
+| 682 | 30% |
+
+## 🔌 LPC2129 Peripherals and Interfaces
+
+| Peripheral | Purpose |
+|---|---|
+| GPIO | Digital input/output control |
+| ADC | LDR sensor reading |
+| RTC | Date and time scheduling |
+| PWM / Timers | Brightness control and timing |
+| EINT0 | External interrupt handling |
+| UART | Communication with ESP32 |
+| SPI / Shift Register | Lighting-zone output control |
+| I2C | EEPROM-related communication |
+| LCD | Local system display |
+| Keypad | Configuration and menu navigation |
+
+## 🌐 ESP32 and MQTT Integration
+
+The ESP32 works as an IoT communication gateway between the LPC2129 controller and the MQTT broker.
+
+### Communication Flow
+
+1. LPC2129 generates system telemetry.
+2. UART transmits the information at 9600 baud.
+3. ESP32 receives the UART data.
+4. ESP32 connects to the configured Wi-Fi network.
+5. ESP32 publishes the telemetry to HiveMQ.
+6. The dashboard subscribes to the MQTT topic.
+7. Live system information is displayed in the browser.
+
+### MQTT Publish–Subscribe Flow
+
+```mermaid
+flowchart TD
+    A[LPC2129] -->|UART 9600| B[ESP32]
+    B -->|Wi-Fi| C[HiveMQ MQTT Broker]
+    C -->|MQTT Publish Data| D[Web Dashboard]
+    C --> E[Mobile Client]
+    C --> F[Desktop Client]
+```
+
+### MQTT Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Microcontroller | LPC2129 |
+| IoT Gateway | ESP32 |
+| Communication | UART |
+| UART Baud Rate | 9600 |
+| Wi-Fi | ESP32 Wi-Fi |
+| MQTT Broker | broker.hivemq.com |
+| MQTT Port | 1883 |
+| MQTT Topic | `esp32/a7a9f4/streetlight` |
+| MQTT QoS | 0 |
+| MQTT Library | PubSubClient |
+| Dashboard | HTML / JavaScript |
+
+The demonstration uses the public HiveMQ broker over TCP port 1883. This is suitable for a demonstration environment, not a secure production deployment.
+
+The dashboard uses MQTT over secure WebSockets.
+
+### Example Telemetry
+
+```text
 ========== ECOLIGHT STATUS ==========
 TIME: 18:00:30
 DATE: 16/05/2026
@@ -251,74 +402,95 @@ ZONE BRIGHTNESS: Z1=60% Z2=60% Z3=60% Z4=60%
 MOTION: Z1=0 Z2=0 Z3=0 Z4=0
 FAULT: NO FAULT
 ALARM: IDLE
+```
 
-The values above are example telemetry, not fixed operating settings. Mobile and laptop clients subscribe to the same topic using distinct client IDs. The custom HTML dashboard provides live IoT monitoring through MQTT over secure WebSockets and supports desktop and mobile browsers.
+## 🛠️ Tools and Technologies
 
-🛠️ Tools and Technologies
+| Tool / Technology | Purpose |
+|---|---|
+| Keil µVision | LPC2129 firmware development |
+| Embedded C | Main controller firmware |
+| LPC2129 ARM7 | Main microcontroller |
+| Proteus | Circuit design and simulation |
+| COMPIM | Serial communication between Proteus and ESP32 |
+| Virtual Terminal | UART debugging |
+| I2C Debugger | I2C communication monitoring |
+| Flash Magic | Microcontroller programming |
+| Arduino IDE | ESP32 firmware development |
+| ESP32 | Wi-Fi and MQTT gateway |
+| WiFi.h | Wi-Fi connectivity |
+| PubSubClient | MQTT communication |
+| HiveMQ | MQTT broker |
+| HTML / CSS / JavaScript | Web dashboard |
+| Git / GitHub | Version control and project hosting |
 
-Tool / technology| Purpose
-Keil µVision| LPC2129 firmware development
-Embedded C| ARM7 application and peripheral programming
-Proteus| Circuit simulation and serial integration
-COMPIM| Simulation-to-COM-port serial bridge
-Virtual Terminal| Serial debugging in Proteus
-I2C Debugger| Inspect I2C bus transactions in Proteus
-Flash Magic| Physical LPC2129 programming tool
-Arduino IDE / C++| ESP32 gateway development
-WiFi.h / PubSubClient.h| Network and MQTT communication
-HiveMQ| MQTT broker and remote monitoring
-Git / GitHub| Version control and project hosting
+## 📁 Project Structure
 
-📂 Project Structure
-
-The repository uses a flat root layout. The following inventory combines the existing README and supplied repository screenshots.
-
+```text
 Smart-Street-Light-RTC-LDR/
+│
 ├── README.md
 ├── .gitignore
-├── smart_streetlight_mqtt/
-│   └── smart_streetlight_mqtt.ino
-├── proteus_simulation/
-│   ├── mini_project.pdsprj
-│   └── Street_Light.hex
-├── mqtt_dashboard/
-│   └── ecolight.html
-├── Smart_Street_Light.lnp
-├── Smart_Street_Light.sct
-├── Smart_Street_Light.uvproj
-├── Smart_Street_Light_Target 1.dep
-├── Startup.s
-├── Street_Light.lnp
-├── Street_Light.sct
-├── adc.c / adc.h
-├── alarm.c / alarm.h
-├── app.c / app.h
-├── brightness.c / brightness.h
-├── config.c / config.h
-├── config_storage.c / config_storage.h
-├── date_utils.c / date_utils.h
-├── delay.c / delay.h
-├── eeprom.c / eeprom.h
-├── eint.c / eint.h
-├── event_logger.c / event_logger.h
-├── fault.c / fault.h
-├── i2c.c / i2c.h
-├── kpm.c / kpm.h
-├── lcd.c / lcd.h
-├── led.c / led.h
+│
 ├── main.c
-├── motion.c / motion.h
-├── pin_connect_block.c / pin_connect_block.h
-├── pwm.c / pwm.h
-├── rtc.c / rtc.h
-├── scheduler.c / scheduler.h
-├── soft_uart.c / soft_uart.h
-├── spi_shift.c / spi_shift.h
-├── streetlight.c / streetlight.h
-├── timer.c / timer.h
-├── uart_monitor.c / uart_monitor.h
-├── ui_mannager.c / ui_mannager.h
-├── zone_light_spi.c / zone_light_spi.h
+├── app.c
+├── app.h
+│
+├── adc.c
+├── adc.h
+├── alarm.c
+├── alarm.h
+├── brightness.c
+├── brightness.h
+├── config.c
+├── config.h
+├── config_storage.c
+├── config_storage.h
+├── date_utils.c
+├── date_utils.h
+├── delay.c
+├── delay.h
+├── eeprom.c
+├── eeprom.h
+├── eint.c
+├── eint.h
+├── event_logger.c
+├── event_logger.h
+├── fault.c
+├── fault.h
+├── i2c.c
+├── i2c.h
+├── kpm.c
+├── kpm.h
+├── lcd.c
+├── lcd.h
+├── led.c
+├── led.h
+├── motion.c
+├── motion.h
+├── pin_connect_block.c
+├── pin_connect_block.h
+├── pwm.c
+├── pwm.h
+├── rtc.c
+├── rtc.h
+├── scheduler.c
+├── scheduler.h
+├── soft_uart.c
+├── soft_uart.h
+├── spi_shift.c
+├── spi_shift.h
+├── streetlight.c
+├── streetlight.h
+├── timer.c
+├── timer.h
+├── uart_monitor.c
+├── uart_monitor.h
+├── ui_mannager.c
+├── ui_mannager.h
+├── zone_light_spi.c
+├── zone_light_spi.h
+│
 ├── adc_defines.h
 ├── defines.h
 ├── kpm_defines.h
@@ -327,179 +499,287 @@ Smart-Street-Light-RTC-LDR/
 ├── pin_fun_defines.h
 ├── types.h
 ├── britness.h
-└── Generated Keil files (.crf, .d)
+│
+├── Startup.s
+├── Smart_Street_Light.lnp
+├── Smart_Street_Light.sct
+├── Smart_Street_Light.uvproj
+├── Street_Light.lnp
+├── Street_Light.sct
+│
+├── proteus_simulation/
+│   ├── mini_project.pdsprj
+│   └── Street_Light.hex
+│
+├── smart_streetlight_mqtt/
+│   └── smart_streetlight_mqtt.ino
+│
+└── mqtt_dashboard/
+    └── ecolight.html
+```
 
-Firmware File Information
+*The tree above highlights the main project files and folders. Keil-generated dependency and intermediate files may also be present in the repository.*
 
-Click a filename to open its source in this repository. Module descriptions are based on filenames and the documented architecture; individual implementations have not been inspected.
+## 🧩 Firmware File Information
 
-Source file| Header file| Purpose
-"main.c" (main.c)| —| Program entry point
-"app.c" (app.c)| "app.h" (app.h)| Application coordination
-"streetlight.c" (streetlight.c)| "streetlight.h" (streetlight.h)| Street lighting control
-"brightness.c" (brightness.c)| "brightness.h" (brightness.h)| Brightness decision logic
-"scheduler.c" (scheduler.c)| "scheduler.h" (scheduler.h)| Lighting schedule logic
-"motion.c" (motion.c)| "motion.h" (motion.h)| Motion input handling
-"fault.c" (fault.c)| "fault.h" (fault.h)| Fault handling
-"alarm.c" (alarm.c)| "alarm.h" (alarm.h)| Alarm handling
-"config.c" (config.c)| "config.h" (config.h)| User configuration
-"config_storage.c" (config_storage.c)| "config_storage.h" (config_storage.h)| Configuration storage
-"event_logger.c" (event_logger.c)| "event_logger.h" (event_logger.h)| Event logging
-"date_utils.c" (date_utils.c)| "date_utils.h" (date_utils.h)| Date utilities
-"adc.c" (adc.c)| "adc.h" (adc.h)| ADC interface
-"delay.c" (delay.c)| "delay.h" (delay.h)| Delay utilities
-"eint.c" (eint.c)| "eint.h" (eint.h)| External interrupt interface
-"i2c.c" (i2c.c)| "i2c.h" (i2c.h)| I2C communication
-"eeprom.c" (eeprom.c)| "eeprom.h" (eeprom.h)| EEPROM interface
-"kpm.c" (kpm.c)| "kpm.h" (kpm.h)| Matrix keypad interface
-"lcd.c" (lcd.c)| "lcd.h" (lcd.h)| LCD interface
-"led.c" (led.c)| "led.h" (led.h)| LED interface
-"pin_connect_block.c" (pin_connect_block.c)| "pin_connect_block.h" (pin_connect_block.h)| Pin function configuration
-"pwm.c" (pwm.c)| "pwm.h" (pwm.h)| PWM interface
-"rtc.c" (rtc.c)| "rtc.h" (rtc.h)| Real-time clock interface
-"timer.c" (timer.c)| "timer.h" (timer.h)| Timer interface
-"soft_uart.c" (soft_uart.c)| "soft_uart.h" (soft_uart.h)| Software UART interface
-"uart_monitor.c" (uart_monitor.c)| "uart_monitor.h" (uart_monitor.h)| UART status monitoring
-"spi_shift.c" (spi_shift.c)| "spi_shift.h" (spi_shift.h)| SPI shift-register interface
-"zone_light_spi.c" (zone_light_spi.c)| "zone_light_spi.h" (zone_light_spi.h)| SPI zone lighting interface
-"ui_mannager.c" (ui_mannager.c)| "ui_mannager.h" (ui_mannager.h)| User interface management
+| File | Responsibility |
+|---|---|
+| `main.c` | Main program entry point |
+| `app.c / app.h` | Application-level logic |
+| `adc.c / adc.h` | ADC configuration and reading |
+| `brightness.c / brightness.h` | Brightness decision logic |
+| `rtc.c / rtc.h` | RTC handling |
+| `scheduler.c / scheduler.h` | Lighting schedule management |
+| `motion.c / motion.h` | Motion input handling |
+| `fault.c / fault.h` | Fault monitoring |
+| `alarm.c / alarm.h` | Alarm handling |
+| `lcd.c / lcd.h` | LCD interface |
+| `kpm.c / kpm.h` | Keypad interface |
+| `pwm.c / pwm.h` | PWM-related control |
+| `i2c.c / i2c.h` | I2C communication |
+| `eeprom.c / eeprom.h` | EEPROM communication |
+| `config.c / config.h` | Configuration handling |
+| `config_storage.c / config_storage.h` | Configuration storage |
+| `event_logger.c / event_logger.h` | Circular buffer event logging |
+| `uart_monitor.c / uart_monitor.h` | UART monitoring |
+| `soft_uart.c / soft_uart.h` | Software UART functionality |
+| `spi_shift.c / spi_shift.h` | Shift-register communication |
+| `zone_light_spi.c / zone_light_spi.h` | Zone lighting interface |
+| `ui_mannager.c / ui_mannager.h` | User-interface management |
+| `date_utils.c / date_utils.h` | Date-related utilities |
+| `delay.c / delay.h` | Delay functions |
+| `timer.c / timer.h` | Timer functions |
+| `pin_connect_block.c / pin_connect_block.h` | Pin configuration |
+| `streetlight.c / streetlight.h` | Streetlight control functions |
+| `led.c / led.h` | LED control functions |
 
-📡 ESP32 MQTT Gateway Firmware
+## 📡 ESP32 MQTT Gateway Firmware
 
-The ESP32 acts as an IoT gateway between the LPC2129 microcontroller and the HiveMQ MQTT broker.
+Location:
 
-- UART-based telemetry reception
-- Wi-Fi connectivity
-- MQTT data publishing
-- Desktop and mobile remote monitoring
+```text
+smart_streetlight_mqtt/smart_streetlight_mqtt.ino
+```
 
-Source Code:
+The ESP32 firmware handles:
 
-"ESP32 MQTT Gateway Firmware" (smart_streetlight_mqtt/smart_streetlight_mqtt.ino)
+- Wi-Fi connection.
+- UART data reception.
+- MQTT broker connection.
+- MQTT topic publishing.
+- Reconnection handling.
+- Telemetry forwarding.
 
-Supporting Headers
+The firmware uses:
 
-File| Purpose
-"adc_defines.h" (adc_defines.h)| ADC definitions
-"defines.h" (defines.h)| Shared definitions
-"kpm_defines.h" (kpm_defines.h)| Keypad definitions
-"lcd_defines.h" (lcd_defines.h)| LCD definitions
-"i2c_defines.h" (i2c_defines.h)| I2C definitions
-"pin_fun_defines.h" (pin_fun_defines.h)| Pin function definitions
-"types.h" (types.h)| Shared data types
-"britness.h" (britness.h)| Brightness-related header (filename as shown)
+```cpp
+#include <WiFi.h>
+#include <PubSubClient.h>
+```
 
-Keil Project and Generated Files
+Configure your own Wi-Fi credentials in the ESP32 sketch before uploading.
 
-File / extension| Purpose
-".gitignore"| Git exclusion rules
-"Smart_Street_Light.uvproj"| Keil project configuration
-"Startup.s"| ARM startup assembly
-"Smart_Street_Light.sct", "Street_Light.sct"| Linker scatter configuration
-"Smart_Street_Light.lnp", "Street_Light.lnp"| Linker input files
-"Smart_Street_Light_Target 1.dep"| Build dependency information
-"*.crf"| Compiler cross-reference output
-"*.d" (including "faulty.d" and "startup.d")| Generated dependency files
+**Never upload personal Wi-Fi passwords or private credentials to GitHub.**
 
-The repository includes the ESP32 MQTT gateway firmware, Proteus simulation project, compiled HEX file and web-based MQTT dashboard.
+## 📄 Supporting Headers
 
-▶️ How to Run
+The project uses supporting header files for peripheral definitions, configuration, and common data types.
 
-1. Download or clone this repository.
-2. Open "proteus_simulation/mini_project.pdsprj" in Proteus.
-3. Select "Street_Light.hex" as the microcontroller Program File.
-4. Connect the ESP32 to the laptop through USB.
-5. Configure COMPIM with the ESP32 COM port and 9600 baud, 8N1 settings.
-6. Upload the ESP32 MQTT gateway sketch with your own Wi-Fi credentials if not already programmed.
-7. Close Arduino Serial Monitor.
-8. Start the Proteus simulation.
-9. Open the "Live IoT Dashboard" (https://keerthanatabjul-hub.github.io/Smart-Street-Light-RTC-LDR/mqtt_dashboard/ecolight.html).
-10. Observe real-time ADC, brightness, motion, RTC and fault status.
+Examples:
 
-🔄 Circular Buffer Based Event Logging
+```text
+adc_defines.h
+defines.h
+kpm_defines.h
+lcd_defines.h
+i2c_defines.h
+pin_fun_defines.h
+types.h
+britness.h
+```
 
-The EcoLight Maestro firmware includes a circular buffer mechanism for event logging, accessible through Operation 6 of the local configuration menu.
+## 🧰 Keil Project and Generated Files
 
-Circular Buffer Concept
+The repository includes Keil project and linker-related files:
 
-A circular buffer is a fixed-size data structure in which the index wraps back to the beginning after reaching the last available position.
+```text
+Smart_Street_Light.uvproj
+Smart_Street_Light.lnp
+Smart_Street_Light.sct
+Street_Light.lnp
+Street_Light.sct
+Startup.s
+```
 
-It enables efficient memory utilization in embedded systems without requiring continuous dynamic memory allocation.
+Keil may also generate intermediate files such as `.crf` and `.d` during compilation.
 
-Advantages
+## 🚀 How to Run the Project
 
-- Fixed memory utilization.
-- Efficient event storage and retrieval.
-- Suitable for resource-constrained microcontrollers.
-- Useful for system monitoring and firmware debugging.
+### Step 1: Clone the Repository
 
-Circular Buffer Architecture
+```bash
+git clone https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR.git
+```
 
+### Step 2: Open the Proteus Simulation
+
+Open:
+
+```text
+proteus_simulation/mini_project.pdsprj
+```
+
+### Step 3: Configure the LPC2129 HEX File
+
+Select the generated firmware HEX file:
+
+```text
+Street_Light.hex
+```
+
+Configure it as the LPC2129 program file in Proteus.
+
+### Step 4: Configure Serial Communication
+
+- Configure the COMPIM interface.
+- Select the appropriate COM port.
+- Set the baud rate to 9600.
+- Configure 8 data bits, no parity, and 1 stop bit (8N1).
+
+### Step 5: Configure ESP32
+
+Open:
+
+```text
+smart_streetlight_mqtt/smart_streetlight_mqtt.ino
+```
+
+Configure your Wi-Fi credentials and upload the sketch using Arduino IDE.
+
+### Step 6: Start the Simulation
+
+Start the Proteus simulation.
+
+Ensure the ESP32 and Proteus serial communication are configured correctly.
+
+### Step 7: Open the Live Dashboard
+
+[🌐 Open EcoLight Maestro Live IoT Dashboard](https://keerthanatabjul-hub.github.io/Smart-Street-Light-RTC/mqtt_dashboard/ecolight.html)
+
+Observe the live ADC values, brightness levels, zone status, and system telemetry.
+
+## 🔄 Circular Buffer Based Event Logging
+
+The project includes a fixed-size circular buffer for event logging.
+
+The event logger stores up to 10 operations in a fixed-size buffer.
+
+When the buffer becomes full, new entries overwrite the oldest entries according to the circular-buffer mechanism.
+
+### Circular Buffer Concept
+
+```mermaid
+flowchart TD
+    A[New Event] --> B[Calculate Write Position]
+    B --> C[Store Event]
+    C --> D[Advance Write Index]
+    D --> E{Buffer Full?}
+    E -->|No| F[Continue Logging]
+    E -->|Yes| G[Wrap Around]
+    G --> H[Overwrite Oldest Entry]
+    H --> F
+```
+
+### Advantages
+
+- Fixed memory allocation.
+- Efficient event storage.
+- No dynamic memory allocation required.
+- Supports continuous event logging.
+- Reuses memory through wrap-around indexing.
+
+### Circular Buffer Architecture
+
+```mermaid
 flowchart LR
-    A[System Events] --> B[Event Logger]
-    B --> C[Circular Buffer]
-    C --> D[Operation 6]
-    D --> E[Event Access]
+    A[Event 1] --> B[Event 2]
+    B --> C[Event 3]
+    C --> D[Event 4]
+    D --> E[Event 5]
+    E --> F[Event 6]
+    F --> G[Event 7]
+    G --> H[Event 8]
+    H --> I[Event 9]
+    I --> J[Event 10]
+    J -->|Wrap Around| A
+```
 
-Related Firmware Files
+### Related Firmware Files
 
-File| Purpose
-"event_logger.c" (event_logger.c)| Event logging implementation
-"event_logger.h" (event_logger.h)| Event logging declarations
-"ui_mannager.c" (ui_mannager.c)| User menu interface
+```text
+event_logger.c
+event_logger.h
+ui_mannager.c
+```
 
-🎥 Project Demonstration
-
-📱 Short Project Demonstration
-
-<details>
-<summary><b>▶️ Click here to watch the short EcoLight Maestro project video</b></summary><br>"▶️ Watch Short Project Demonstration" (https://github.com/user-attachments/assets/dc815a2c-ce4e-4d2b-80aa-f868e73bf7fb)
-
-</details>🎬 Complete 18-Minute Project Demonstration
-
-<details>
-<summary><b>▶️ Click here to watch the complete project demonstration</b></summary><br>Watch the complete 18-minute EcoLight Maestro project demonstration:
-
-"▶️ Watch Full Project Demonstration on YouTube" (https://youtu.be/20IpW8f-O2k)
-
-Demonstration Covers
-
-- Proteus circuit simulation
-- LPC2129 ARM7 controller
-- Automatic street-light brightness control
-- RTC-based scheduling
-- Four-zone lighting operation
-- LDR threshold calibration
-- LCD and keypad configuration
-- ESP32 and HiveMQ MQTT integration
-- Live IoT dashboard monitoring
-
-</details>📸 Screenshots
-
-Expand a category to view screenshots. Click a linked name or image to open the full-size image.
+## 🎥 Project Demonstration
 
 <details>
-<summary><b>📁 Real-Time LCD Display</b></summary><br>Screenshot| Preview
-Normal Operating Mode – RTC and Brightness Display| <img width="700" alt="Normal Operating Mode – RTC and Brightness Display" src="https://github.com/user-attachments/assets/6d65d8a5-a03b-4631-8d81-bf289c82f63f" />
+<summary><b>▶️ Click here to watch the short EcoLight Maestro project video</b></summary>
 
-</details>🌐 Live IoT Dashboard
+<br>
 
-"🚀 Launch EcoLight Maestro Live Dashboard" (https://keerthanatabjul-hub.github.io/Smart-Street-Light-RTC-LDR/mqtt_dashboard/ecolight.html)
+[▶️ Watch Short Project Demonstration](https://github.com/user-attachments/assets/dc815a2c-ce4e-4d2b-80aa-f868e73bf7fb)
 
-The dashboard provides real-time monitoring of:
-
-- LDR ADC values and ADC history
-- Zone-wise street light brightness
-- Motion detection
-- AUTO/MANUAL operating mode
-- RTC-based scheduling
-- Fault detection and alarm status
-
-Dashboard Source: "ecolight.html" (mqtt_dashboard/ecolight.html)
-
-«Note: Live telemetry is available when the Proteus simulation and ESP32 MQTT gateway are running.»
+</details>
 
 <details>
-<summary><b>📁 Desktop MQTT Dashboard</b></summary><br>Screenshot| Preview
-ADC History| <img width="700" alt="ADC History" src="https://github.com/user-attachments/assets/a10d960f-0eda-4956-b947-1c2d21d055e9" />
-Zone Brightness| <img width="700" alt="Zone Brightness" src="https://github.com
+<summary><b>▶️ Click here to watch the complete 18-minute project demonstration</b></summary>
+
+<br>
+
+[▶️ Watch Complete Project Demonstration on YouTube](https://youtu.be/20IpW8f-O2k)
+
+</details>
+
+## 📸 Screenshots
+
+### LCD Display
+
+![LCD Display](https://github.com/user-attachments/assets/6d65d8a5-a03b-4631-8d81-bf289c82f63f)
+
+### Live IoT Dashboard
+
+#### ADC Monitoring
+
+![Dashboard ADC](https://github.com/user-attachments/assets/a10d960f-0eda-4956-b947-1c2d21d055e9)
+
+#### Four-Zone Brightness Monitoring
+
+![Dashboard Zones](https://github.com/user-attachments/assets/b5dac66a-4d4a-4710-b2e7-738390e8ad52)
+
+#### System Status
+
+![Dashboard Status](https://github.com/user-attachments/assets/add6213d-d0d0-4940-b395-608a62545e57)
+
+![Dashboard Status Details](https://github.com/user-attachments/assets/b80ec047-4dcb-4a6e-8456-513834057a4e)
+
+### Mobile Dashboard
+
+![Mobile Dashboard](https://github.com/user-attachments/assets/61332b94-6881-4190-a255-e95f2034e0c3)
+
+### LDR Threshold Calibration
+
+![Threshold Calibration 1](https://github.com/user-attachments/assets/d0811755-f98a-4776-9d2b-188ef1177750)
+
+![Threshold Calibration 2](https://github.com/user-attachments/assets/a4db90a7-af34-4d83-b7a5-fc48aff8670e)
+
+![Threshold Calibration 3](https://github.com/user-attachments/assets/f396fafe-7af1-4f3f-801b-a928b61763be)
+
+![Threshold Calibration 4](https://github.com/user-attachments/assets/a16340ba-d9da-4ada-b58f-880a2fd34091)
+
+![Threshold Calibration 5](https://github.com/user-attachments/assets/f74a2950-b195-405b-845e-75bcb9027d79)
+
+### RTC Scheduling
+
+![RTC Scheduling 1](https://github.com/user-attachments/assets/84b06161-d378-4e3f-95
