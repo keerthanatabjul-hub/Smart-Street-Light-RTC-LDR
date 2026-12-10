@@ -1,6 +1,4 @@
 
-
-```markdown
 <div align="center">
 
 # 💡 EcoLight Maestro
@@ -122,29 +120,23 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A([Power ON]) --> B[Initialize LPC2129 Peripherals]
-    B --> C[Initialize LCD, Keypad, ADC, RTC]
-    C --> D[Initialize UART and Lighting Zones]
-    D --> E[Read LDR ADC Value]
-    E --> F[Read RTC Time and Date]
-    F --> G{Schedule Active?}
-
-    G -->|No| H[Turn OFF Scheduled Lighting]
-    G -->|Yes| I[Evaluate ADC Thresholds]
-
-    I --> J[Determine Brightness Level]
-    J --> K[Check Zone Motion Inputs]
-    K --> L[Update Lighting Zones]
-    L --> M[Update LCD and System Status]
-    M --> N[Monitor Fault and Alarm]
-    N --> O[Send UART Telemetry]
-    O --> P[Process Keypad Input]
-    P --> Q{Configuration Requested?}
-
-    Q -->|Yes| R[Execute Configuration Menu]
-    Q -->|No| E
-    R --> E
-    H --> E
+    A([Start]) --> B[Initialize LPC2129 Peripherals]
+    B --> C[Read LDR ADC Value]
+    C --> D[Read RTC Time and Date]
+    D --> E[Check Lighting Schedule]
+    E --> F[Read Motion Inputs]
+    F --> G{AUTO or MANUAL Mode?}
+    G -->|AUTO| H[Evaluate ADC Thresholds]
+    G -->|MANUAL| I[Use Manual Brightness]
+    H --> J[Determine Brightness Level]
+    I --> J
+    J --> K[Update Four Lighting Zones]
+    K --> L[Update LCD Status]
+    L --> M[Check Fault and Alarm]
+    M --> N[Send UART Telemetry]
+    N --> O[ESP32 Publishes MQTT Data]
+    O --> P[Update Dashboard]
+    P --> C
 ```
 
 ## 🖥️ Local Configuration and Status Interface
@@ -237,20 +229,24 @@ else
 }
 ```
 
-*This is an illustrative representation. Refer to the actual firmware in `brightness.c` for the exact implementation.*
+This is an illustrative representation. Refer to the actual firmware in `brightness.c` for the exact implementation.
 
 ### Brightness Calibration Figure
 
-```mermaid
-flowchart TD
-    A[Read ADC Value] --> B{ADC <= T100?}
-    B -->|Yes| C[100% Brightness]
-    B -->|No| D{ADC <= T60?}
-    D -->|Yes| E[60% Brightness]
-    D -->|No| F{ADC <= T30?}
-    F -->|Yes| G[30% Brightness]
-    F -->|No| H[0% Brightness - OFF]
-```
+<details>
+<summary><b>🌗 Click to view LDR threshold calibration screenshots</b></summary>
+
+![Threshold Calibration 1](https://github.com/user-attachments/assets/d0811755-f98a-4776-9d2b-188ef1177750)
+
+![Threshold Calibration 2](https://github.com/user-attachments/assets/a4db90a7-af34-4d83-b7a5-fc48aff8670e)
+
+![Threshold Calibration 3](https://github.com/user-attachments/assets/f396fafe-7af1-4f3f-801b-a928b61763be)
+
+![Threshold Calibration 4](https://github.com/user-attachments/assets/a16340ba-d9da-4ada-b58f-880a2fd34091)
+
+![Threshold Calibration 5](https://github.com/user-attachments/assets/f74a2950-b195-405b-845e-75bcb9027d79)
+
+</details>
 
 ### Calibration Workflow
 
@@ -347,12 +343,11 @@ The ESP32 works as an IoT communication gateway between LPC2129 and the MQTT bro
 ### MQTT Publish–Subscribe Flow
 
 ```mermaid
-flowchart TD
+flowchart LR
     A[LPC2129] -->|UART 9600| B[ESP32]
     B -->|Wi-Fi| C[HiveMQ MQTT Broker]
-    C --> D[Web Dashboard]
-    C --> E[Mobile Client]
-    C --> F[Desktop Client]
+    C -->|MQTT Subscription| D[Web Dashboard]
+    C -->|MQTT Subscription| E[Mobile Client]
 ```
 
 ### MQTT Configuration
@@ -365,7 +360,7 @@ flowchart TD
 | UART Baud Rate | 9600 |
 | MQTT Broker | broker.hivemq.com |
 | MQTT Port | 1883 |
-| MQTT Topic | `esp32/a7a9f4/streetlight` |
+| MQTT Topic | esp32/a7a9f4/streetlight |
 | MQTT QoS | 0 |
 | MQTT Library | PubSubClient |
 | Dashboard | HTML / JavaScript |
@@ -507,38 +502,38 @@ Smart-Street-Light-RTC-LDR/
 
 | File | Responsibility |
 |---|---|
-| `main.c` | Main program entry point |
-| `app.c / app.h` | Application logic |
-| `adc.c / adc.h` | ADC configuration and reading |
-| `brightness.c / brightness.h` | Brightness decision logic |
-| `rtc.c / rtc.h` | RTC handling |
-| `scheduler.c / scheduler.h` | Lighting schedule |
-| `motion.c / motion.h` | Motion input handling |
-| `fault.c / fault.h` | Fault monitoring |
-| `alarm.c / alarm.h` | Alarm handling |
-| `lcd.c / lcd.h` | LCD interface |
-| `kpm.c / kpm.h` | Keypad interface |
-| `pwm.c / pwm.h` | PWM-related control |
-| `i2c.c / i2c.h` | I2C communication |
-| `eeprom.c / eeprom.h` | EEPROM communication |
-| `config.c / config.h` | Configuration handling |
-| `config_storage.c / config_storage.h` | Configuration storage |
-| `event_logger.c / event_logger.h` | Circular buffer event logging |
-| `uart_monitor.c / uart_monitor.h` | UART monitoring |
-| `soft_uart.c / soft_uart.h` | Software UART |
-| `spi_shift.c / spi_shift.h` | Shift-register communication |
-| `zone_light_spi.c / zone_light_spi.h` | Zone lighting interface |
-| `ui_mannager.c / ui_mannager.h` | User-interface management |
-| `date_utils.c / date_utils.h` | Date utilities |
-| `delay.c / delay.h` | Delay functions |
-| `timer.c / timer.h` | Timer functions |
-| `pin_connect_block.c / pin_connect_block.h` | Pin configuration |
-| `streetlight.c / streetlight.h` | Streetlight control |
-| `led.c / led.h` | LED control |
+| main.c | Main program entry point |
+| app.c / app.h | Application logic |
+| adc.c / adc.h | ADC configuration and reading |
+| brightness.c / brightness.h | Brightness decision logic |
+| rtc.c / rtc.h | RTC handling |
+| scheduler.c / scheduler.h | Lighting schedule |
+| motion.c / motion.h | Motion input handling |
+| fault.c / fault.h | Fault monitoring |
+| alarm.c / alarm.h | Alarm handling |
+| lcd.c / lcd.h | LCD interface |
+| kpm.c / kpm.h | Keypad interface |
+| pwm.c / pwm.h | PWM-related control |
+| i2c.c / i2c.h | I2C communication |
+| eeprom.c / eeprom.h | EEPROM communication |
+| config.c / config.h | Configuration handling |
+| config_storage.c / config_storage.h | Configuration storage |
+| event_logger.c / event_logger.h | Circular buffer event logging |
+| uart_monitor.c / uart_monitor.h | UART monitoring |
+| soft_uart.c / soft_uart.h | Software UART |
+| spi_shift.c / spi_shift.h | Shift-register communication |
+| zone_light_spi.c / zone_light_spi.h | Zone lighting interface |
+| ui_mannager.c / ui_mannager.h | User-interface management |
+| date_utils.c / date_utils.h | Date utilities |
+| delay.c / delay.h | Delay functions |
+| timer.c / timer.h | Timer functions |
+| pin_connect_block.c / pin_connect_block.h | Pin configuration |
+| streetlight.c / streetlight.h | Streetlight control |
+| led.c / led.h | LED control |
 
 ## 📡 ESP32 MQTT Gateway Firmware
 
-Location:
+**Location:**
 
 ```text
 smart_streetlight_mqtt/smart_streetlight_mqtt.ino
@@ -553,7 +548,7 @@ The ESP32 firmware handles:
 - Reconnection handling.
 - Telemetry forwarding.
 
-Libraries:
+### Libraries
 
 ```cpp
 #include <WiFi.h>
@@ -566,27 +561,23 @@ Configure your own Wi-Fi credentials before uploading.
 
 ## 📄 Supporting Headers
 
-```text
-adc_defines.h
-defines.h
-kpm_defines.h
-lcd_defines.h
-i2c_defines.h
-pin_fun_defines.h
-types.h
-britness.h
-```
+- `adc_defines.h`
+- `defines.h`
+- `kpm_defines.h`
+- `lcd_defines.h`
+- `i2c_defines.h`
+- `pin_fun_defines.h`
+- `types.h`
+- `britness.h`
 
 ## 🧰 Keil Project and Generated Files
 
-```text
-Smart_Street_Light.uvproj
-Smart_Street_Light.lnp
-Smart_Street_Light.sct
-Street_Light.lnp
-Street_Light.sct
-Startup.s
-```
+- `Smart_Street_Light.uvproj`
+- `Smart_Street_Light.lnp`
+- `Smart_Street_Light.sct`
+- `Street_Light.lnp`
+- `Street_Light.sct`
+- `Startup.s`
 
 Keil may also generate intermediate files such as `.crf` and `.d`.
 
@@ -599,6 +590,8 @@ git clone https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR.git
 ```
 
 ### Step 2: Open Proteus Simulation
+
+Open:
 
 ```text
 proteus_simulation/mini_project.pdsprj
@@ -650,15 +643,12 @@ When the buffer becomes full, new entries overwrite the oldest entries according
 ### Circular Buffer Concept
 
 ```mermaid
-flowchart TD
-    A[New Event] --> B[Calculate Write Position]
-    B --> C[Store Event]
-    C --> D[Advance Write Index]
-    D --> E{Buffer Full?}
-    E -->|No| F[Continue Logging]
-    E -->|Yes| G[Wrap Around]
-    G --> H[Overwrite Oldest Entry]
-    H --> F
+flowchart LR
+    A[Entry 1] --> B[Entry 2]
+    B --> C[Entry 3]
+    C --> D[...]
+    D --> E[Entry 10]
+    E -->|Wrap Around| A
 ```
 
 ### Advantages
@@ -671,34 +661,27 @@ flowchart TD
 
 ### Circular Buffer Architecture
 
-```mermaid
-flowchart LR
-    A[Event 1] --> B[Event 2]
-    B --> C[Event 3]
-    C --> D[Event 4]
-    D --> E[Event 5]
-    E --> F[Event 6]
-    F --> G[Event 7]
-    G --> H[Event 8]
-    H --> I[Event 9]
-    I --> J[Event 10]
-    J -->|Wrap Around| A
-```
+<details>
+<summary><b>🔄 Click to view circular buffer screenshots</b></summary>
+
+![Circular Buffer 1](https://github.com/user-attachments/assets/88b5428d-3afb-4788-b4c3-a309514e07a1)
+
+![Circular Buffer 2](https://github.com/user-attachments/assets/c1e92a8b-3e0c-4d62-b57f-461c99fe7afe)
+
+![Circular Buffer 3](https://github.com/user-attachments/assets/bac57612-b22f-4d79-90b0-0bc564accd08)
+
+</details>
 
 ### Related Firmware Files
 
-```text
-event_logger.c
-event_logger.h
-ui_mannager.c
-```
+- `event_logger.c`
+- `event_logger.h`
+- `ui_mannager.c`
 
 ## 🎥 Project Demonstration
 
 <details>
 <summary><b>▶️ Click here to watch the short EcoLight Maestro project video</b></summary>
-
-<br>
 
 [▶️ Watch Short Project Demonstration](https://github.com/user-attachments/assets/dc815a2c-ce4e-4d2b-80aa-f868e73bf7fb)
 
@@ -707,18 +690,16 @@ ui_mannager.c
 <details>
 <summary><b>▶️ Click here to watch the complete 18-minute project demonstration</b></summary>
 
-<br>
-
-[▶️ Watch Complete Project Demonstration](https://youtu.be/20IpW8f-O2k)
+[▶️ Watch Full Project Demonstration on YouTube](https://youtu.be/20IpW8f-O2k?si=2OFNWbbGVFbVPNTW)
 
 </details>
 
 ## 📸 Screenshots
 
+All screenshots below are collapsed by default. Click a title to view its images.
+
 <details>
 <summary><b>🖥️ LCD Display</b></summary>
-
-<br>
 
 ![LCD Display](https://github.com/user-attachments/assets/6d65d8a5-a03b-4631-8d81-bf289c82f63f)
 
@@ -727,36 +708,28 @@ ui_mannager.c
 <details>
 <summary><b>🌐 Live IoT Dashboard – Desktop ADC Monitoring</b></summary>
 
-<br>
-
-![Dashboard ADC](https://github.com/user-attachments/assets/a10d960f-0eda-4956-b947-1c2d21d055e9)
+![Desktop ADC Monitoring](https://github.com/user-attachments/assets/a10d960f-0eda-4956-b947-1c2d21d055e9)
 
 </details>
 
 <details>
 <summary><b>💡 Four-Zone Brightness Monitoring</b></summary>
 
-<br>
-
-![Dashboard Zones](https://github.com/user-attachments/assets/b5dac66a-4d4a-4710-b2e7-738390e8ad52)
+![Four-Zone Brightness](https://github.com/user-attachments/assets/b5dac66a-4d4a-4710-b2e7-738390e8ad52)
 
 </details>
 
 <details>
 <summary><b>📊 Dashboard System Status</b></summary>
 
-<br>
+![Dashboard Status 1](https://github.com/user-attachments/assets/add6213d-d0d0-4940-b395-608a62545e57)
 
-![Dashboard Status](https://github.com/user-attachments/assets/add6213d-d0d0-4940-b395-608a62545e57)
-
-![Dashboard Status Details](https://github.com/user-attachments/assets/b80ec047-4dcb-4a6e-8456-513834057a4e)
+![Dashboard Status 2](https://github.com/user-attachments/assets/b80ec047-4dcb-4a6e-8456-513834057a4e)
 
 </details>
 
 <details>
 <summary><b>📱 Mobile Dashboard</b></summary>
-
-<br>
 
 ![Mobile Dashboard](https://github.com/user-attachments/assets/61332b94-6881-4190-a255-e95f2034e0c3)
 
@@ -765,24 +738,20 @@ ui_mannager.c
 <details>
 <summary><b>🌗 LDR Threshold Calibration</b></summary>
 
-<br>
+![Threshold 1](https://github.com/user-attachments/assets/d0811755-f98a-4776-9d2b-188ef1177750)
 
-![Threshold Calibration 1](https://github.com/user-attachments/assets/d0811755-f98a-4776-9d2b-188ef1177750)
+![Threshold 2](https://github.com/user-attachments/assets/a4db90a7-af34-4d83-b7a5-fc48aff8670e)
 
-![Threshold Calibration 2](https://github.com/user-attachments/assets/a4db90a7-af34-4d83-b7a5-fc48aff8670e)
+![Threshold 3](https://github.com/user-attachments/assets/f396fafe-7af1-4f3f-801b-a928b61763be)
 
-![Threshold Calibration 3](https://github.com/user-attachments/assets/f396fafe-7af1-4f3f-801b-a928b61763be)
+![Threshold 4](https://github.com/user-attachments/assets/a16340ba-d9da-4ada-b58f-880a2fd34091)
 
-![Threshold Calibration 4](https://github.com/user-attachments/assets/a16340ba-d9da-4ada-b58f-880a2fd34091)
-
-![Threshold Calibration 5](https://github.com/user-attachments/assets/f74a2950-b195-405b-845e-75bcb9027d79)
+![Threshold 5](https://github.com/user-attachments/assets/f74a2950-b195-405b-845e-75bcb9027d79)
 
 </details>
 
 <details>
 <summary><b>⏰ RTC Scheduling</b></summary>
-
-<br>
 
 ![RTC Scheduling 1](https://github.com/user-attachments/assets/84b06161-d378-4e3f-95e4-43db6a4e8738)
 
@@ -793,16 +762,12 @@ ui_mannager.c
 <details>
 <summary><b>🔐 Password Protection</b></summary>
 
-<br>
-
 ![Password Protection](https://github.com/user-attachments/assets/32448d1f-35ff-4fac-b4f9-898f8db3a4ce)
 
 </details>
 
 <details>
 <summary><b>⚙️ System Status and Configuration – STS Menu</b></summary>
-
-<br>
 
 ![STS Menu 1](https://github.com/user-attachments/assets/1afde2b2-b917-47de-b241-cb3a01e365b4)
 
@@ -819,8 +784,6 @@ ui_mannager.c
 <details>
 <summary><b>🔬 Proteus Simulation</b></summary>
 
-<br>
-
 ![Proteus Simulation 1](https://github.com/user-attachments/assets/47634ea4-a6bb-4c2b-9b19-89fc44b859f2)
 
 ![Proteus Simulation 2](https://github.com/user-attachments/assets/089ae81e-7430-4af6-8b6e-bc91f3b2c587)
@@ -831,8 +794,6 @@ ui_mannager.c
 
 <details>
 <summary><b>🔄 Circular Buffer Event Logger</b></summary>
-
-<br>
 
 ![Circular Buffer 1](https://github.com/user-attachments/assets/88b5428d-3afb-4788-b4c3-a309514e07a1)
 
@@ -894,20 +855,12 @@ Through this project, I gained practical experience in:
 
 ## 👩‍💻 Developed By
 
-<div align="center">
-
-### **Keerthana Tabjul**
+**Keerthana Tabjul**
 
 Embedded Systems | ARM7 | Embedded C | IoT | ESP32 | MQTT
 
-[![GitHub](https://img.shields.io/badge/GitHub-keerthanatabjul--hub-181717?style=for-the-badge&logo=github)](https://github.com/keerthanatabjul-hub)
+**GitHub:** [keerthanatabjul-hub](https://github.com/keerthanatabjul-hub)
 
-**Project Repository**
-
-[EcoLight Maestro – Smart Street Light RTC LDR](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR)
+**Project Repository:** [EcoLight Maestro – Smart Street Light RTC LDR](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR)
 
 *Turning ideas into embedded solutions through code and hardware.*
-
-</div>
-```
-
